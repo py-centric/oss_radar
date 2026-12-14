@@ -1,4 +1,6 @@
+import { AI_POLICY_STATUSES } from '../data/aiPolicies';
 import type {
+  AiPolicyStatus,
   EcosystemPolicy,
   LicenseCategory,
   PolicyRuleAction,
@@ -148,6 +150,47 @@ export function parseAndValidatePolicyJson(rawText: string): PolicyImportResult 
     ? sanitizeAutoTriageRules(candidate.autoTriageRules)
     : undefined;
 
+  let aiPolicyRules: Record<AiPolicyStatus, PolicyRuleAction> | undefined;
+  if (candidate.aiPolicyRules !== undefined) {
+    if (
+      !candidate.aiPolicyRules ||
+      typeof candidate.aiPolicyRules !== 'object' ||
+      Array.isArray(candidate.aiPolicyRules)
+    ) {
+      return {
+        ok: false,
+        error: '"aiPolicyRules" must be an object mapping AI policy statuses to allow, review, or block.',
+      };
+    }
+    const rawAiRules = candidate.aiPolicyRules as Record<string, unknown>;
+    const parsedAiRules = {} as Record<AiPolicyStatus, PolicyRuleAction>;
+    for (const status of AI_POLICY_STATUSES) {
+      const val = rawAiRules[status];
+      if (typeof val !== 'string' || !VALID_ACTIONS.has(val as PolicyRuleAction)) {
+        return {
+          ok: false,
+          error: `Invalid or missing rule for AI policy status "${status}". Expected "allow", "review", or "block".`,
+        };
+      }
+      parsedAiRules[status] = val as PolicyRuleAction;
+    }
+    aiPolicyRules = parsedAiRules;
+  }
+
+  let aiPolicyStatement: string | undefined;
+  if (candidate.aiPolicyStatement !== undefined) {
+    if (typeof candidate.aiPolicyStatement !== 'string') {
+      return {
+        ok: false,
+        error: '"aiPolicyStatement" must be a string when provided.',
+      };
+    }
+    const trimmedStatement = candidate.aiPolicyStatement.trim();
+    if (trimmedStatement.length > 0) {
+      aiPolicyStatement = trimmedStatement;
+    }
+  }
+
   return {
     ok: true,
     policy: {
@@ -162,6 +205,8 @@ export function parseAndValidatePolicyJson(rawText: string): PolicyImportResult 
       minStars: Math.round(candidate.minStars),
       maxDaysSinceCommit: Math.round(candidate.maxDaysSinceCommit),
       requireSecurityPolicy: candidate.requireSecurityPolicy,
+      ...(aiPolicyRules ? { aiPolicyRules } : {}),
+      ...(aiPolicyStatement ? { aiPolicyStatement } : {}),
       ...(autoTriageRules ? { autoTriageRules } : {}),
     },
   };

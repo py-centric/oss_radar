@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Bookmark,
   BookmarkCheck,
+  Bot,
   CheckCircle2,
   GitBranch,
   GitCompareArrows,
@@ -15,9 +16,17 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
+import {
+  AI_POLICY_META,
+  AI_POLICY_STATUSES,
+  DEFAULT_AI_POLICY_STATEMENT,
+  getRepoAiPolicy,
+} from '../data/aiPolicies';
 import { LICENSE_CATALOG, LICENSE_CATEGORY_LABELS } from '../data/licenses';
 import type {
+  AiPolicyStatus,
   CompatibilityStatus,
+  EcosystemPolicy,
   GitPlatform,
   LicenseCategory,
   RepoFilterState,
@@ -39,6 +48,8 @@ import { SUGGESTED_CUSTOM_TAGS, type CustomTagSummary } from '../utils/tags';
 interface RepoTableProps {
   evaluatedRepos: EvaluatedRepository[];
   allEvaluatedRepos: EvaluatedRepository[];
+  policy: EcosystemPolicy;
+  onOpenPolicyView?: () => void;
   filters: RepoFilterState;
   onUpdateFilters: (patch: Partial<RepoFilterState>) => void;
   onResetFilters: () => void;
@@ -95,6 +106,8 @@ const VERDICT_META: Record<
 export function RepoTable({
   evaluatedRepos,
   allEvaluatedRepos,
+  policy,
+  onOpenPolicyView,
   filters,
   onUpdateFilters,
   onResetFilters,
@@ -137,6 +150,7 @@ export function RepoTable({
     filters.framework !== 'all' ||
     filters.licenseSpdx !== 'all' ||
     filters.licenseCategory !== 'all' ||
+    (filters.aiPolicy !== undefined && filters.aiPolicy !== 'all') ||
     filters.compatibility !== 'all' ||
     filters.onlyEcosystemMatch ||
     filters.zeroOpenIssuesOnly ||
@@ -271,6 +285,84 @@ export function RepoTable({
         </button>
       </section>
 
+      {/* AI Policy Governance Statement & Quick-Filter Strip */}
+      <section
+        data-testid="ai-policy-banner"
+        aria-label="Repository AI contribution and training policy statement"
+        className="liquid-glass rounded-xl p-4 sm:p-5 space-y-3"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3">
+          <div className="space-y-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
+              <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
+                AI Contribution &amp; Training Policy Statement
+              </h2>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              {policy.aiPolicyStatement ?? DEFAULT_AI_POLICY_STATEMENT}
+            </p>
+          </div>
+          {onOpenPolicyView && (
+            <button
+              type="button"
+              onClick={onOpenPolicyView}
+              className="self-start px-3 py-1.5 text-xs font-medium liquid-glass-btn text-slate-700 dark:text-slate-200 hover:text-blue-700 dark:hover:text-blue-300 rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            >
+              Edit AI Policy
+            </button>
+          )}
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filter repositories by upstream AI policy"
+          className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/60 dark:border-white/10"
+        >
+          <span className="text-xs font-medium text-slate-500 dark:text-slate-400 mr-1">
+            AI Policy:
+          </span>
+          <button
+            type="button"
+            data-testid="ai-policy-pill-all"
+            aria-pressed={(filters.aiPolicy ?? 'all') === 'all'}
+            onClick={() => onUpdateFilters({ aiPolicy: 'all' })}
+            className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+              (filters.aiPolicy ?? 'all') === 'all'
+                ? 'bg-slate-900 border-slate-900 text-white dark:bg-slate-100 dark:border-slate-100 dark:text-slate-900'
+                : 'liquid-glass-btn text-slate-700 dark:text-slate-300'
+            }`}
+          >
+            All ({allEvaluatedRepos.length})
+          </button>
+          {AI_POLICY_STATUSES.map((status) => {
+            const count = allEvaluatedRepos.filter(
+              (item) => getRepoAiPolicy(item.repo).status === status
+            ).length;
+            const active = filters.aiPolicy === status;
+            const meta = AI_POLICY_META[status];
+            return (
+              <button
+                key={status}
+                type="button"
+                data-testid={`ai-policy-pill-${status}`}
+                aria-pressed={active}
+                title={meta.description}
+                onClick={() => onUpdateFilters({ aiPolicy: active ? 'all' : status })}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                  active
+                    ? 'bg-blue-600 border-blue-600 text-white shadow-xs'
+                    : `${meta.badgeClass} hover:opacity-90`
+                }`}
+              >
+                <span>{meta.label}</span>
+                <span className="font-mono tabular-nums opacity-80">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Filter Toolbar */}
       <section
         aria-label="Repository filters"
@@ -399,7 +491,7 @@ export function RepoTable({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
           <div>
             <label
               htmlFor="filter-platform"
@@ -488,6 +580,32 @@ export function RepoTable({
               <option value="weak-copyleft">Weak Copyleft (MPL, LGPL)</option>
               <option value="strong-copyleft">Strong Copyleft (GPL, AGPL)</option>
               <option value="source-available">Source-Available (BSL, SSPL)</option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="filter-ai-policy"
+              className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1"
+            >
+              AI Policy
+            </label>
+            <select
+              id="filter-ai-policy"
+              data-testid="ai-policy-filter"
+              aria-label="Filter by AI policy"
+              value={filters.aiPolicy ?? 'all'}
+              onChange={(e) =>
+                onUpdateFilters({ aiPolicy: e.target.value as AiPolicyStatus | 'all' })
+              }
+              className="w-full h-9 px-3 text-sm liquid-glass-sub rounded-lg text-slate-800 dark:text-slate-200 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+            >
+              <option value="all">All AI Policies</option>
+              {AI_POLICY_STATUSES.map((status) => (
+                <option key={status} value={status}>
+                  {AI_POLICY_META[status].label}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -953,6 +1071,24 @@ export function RepoTable({
                         <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
                           {repo.description}
                         </p>
+
+                        {/* AI Policy Status Badge */}
+                        {(() => {
+                          const repoAiPolicy = getRepoAiPolicy(repo);
+                          const aiMeta = AI_POLICY_META[repoAiPolicy.status];
+                          return (
+                            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                              <span
+                                data-testid="repo-ai-policy-badge"
+                                title={repoAiPolicy.summary}
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border text-[11px] font-medium ${aiMeta.badgeClass}`}
+                              >
+                                <Bot className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                {aiMeta.label}
+                              </span>
+                            </div>
+                          );
+                        })()}
 
                         {/* Inline Custom Labels & Tag Editor Trigger */}
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">

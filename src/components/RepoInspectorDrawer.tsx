@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Bookmark,
   BookmarkCheck,
+  Bot,
   Check,
   CheckCircle2,
   ExternalLink,
@@ -15,6 +16,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
+import { AI_POLICY_META, getRepoAiPolicy } from '../data/aiPolicies';
 import { getLicenseMetadata, LICENSE_CATEGORY_LABELS } from '../data/licenses';
 import type {
   CompatibilityEvaluation,
@@ -367,6 +369,70 @@ export function RepoInspectorDrawer({
               </div>
             </dl>
           </section>
+
+          {/* AI Contribution & Training Terms */}
+          {(() => {
+            const repoAiPolicy = getRepoAiPolicy(repo);
+            const aiMeta = AI_POLICY_META[repoAiPolicy.status];
+            const safePolicyUrl =
+              repoAiPolicy.policyUrl && /^https?:\/\//i.test(repoAiPolicy.policyUrl)
+                ? repoAiPolicy.policyUrl
+                : null;
+            return (
+              <section
+                data-testid="drawer-ai-policy-section"
+                className="space-y-3 pt-2 border-t border-slate-200/70 dark:border-white/[0.08]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                    <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                    AI Policy &amp; Training Terms
+                  </h3>
+                  <span
+                    className={`inline-flex items-center px-2 py-0.5 rounded border text-xs font-medium ${aiMeta.badgeClass}`}
+                  >
+                    {aiMeta.label}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  {repoAiPolicy.summary}
+                </p>
+                <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-xs pt-2 border-t border-slate-200/70 dark:border-white/[0.08]">
+                  <div className="flex items-center justify-between">
+                    <dt className="text-slate-500 dark:text-slate-400">AI-assisted PRs</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">
+                      {repoAiPolicy.allowsAiPrs === true
+                        ? 'Allowed'
+                        : repoAiPolicy.allowsAiPrs === false
+                        ? 'Not Allowed'
+                        : 'Unspecified'}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <dt className="text-slate-500 dark:text-slate-400">Model training</dt>
+                    <dd className="font-medium text-slate-900 dark:text-slate-100">
+                      {repoAiPolicy.allowsModelTraining === true
+                        ? 'Permitted'
+                        : repoAiPolicy.allowsModelTraining === false
+                        ? 'Restricted'
+                        : 'Unspecified'}
+                    </dd>
+                  </div>
+                </dl>
+                {safePolicyUrl && (
+                  <a
+                    href={safePolicyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                  >
+                    Read upstream contribution / AI guidelines
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                )}
+              </section>
+            );
+          })()}
 
           {/* README Compliance Badge Generator */}
           <RepoComplianceBadgeWidget

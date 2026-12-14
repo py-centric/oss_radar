@@ -1,9 +1,12 @@
 import { getLicenseMetadata, LICENSE_CATEGORY_LABELS, normalizeSpdxId } from '../data/licenses';
+import { AI_POLICY_META, getRepoAiPolicy } from '../data/aiPolicies';
 import type {
+  AiPolicyStatus,
   CompatibilityCheck,
   CompatibilityEvaluation,
   CompatibilityStatus,
   EcosystemPolicy,
+  PolicyRuleAction,
   RepoFilterState,
   Repository,
   ShortlistEntry,
@@ -57,6 +60,8 @@ export function evaluateRepoCompatibility(
 ): CompatibilityEvaluation {
   const license = getLicenseMetadata(repo.licenseSpdx);
   const licenseRule = policy.licenseRules[license.category] ?? 'review';
+  const aiPolicy = getRepoAiPolicy(repo);
+  const aiPolicyRule: PolicyRuleAction = policy.aiPolicyRules?.[aiPolicy.status] ?? 'allow';
   const matchesLanguage =
     policy.preferredLanguages.length === 0 ||
     policy.preferredLanguages.some(
@@ -179,6 +184,31 @@ export function evaluateRepoCompatibility(
     });
   }
 
+  // 6. AI Contribution & Training Policy check
+  const aiMeta = AI_POLICY_META[aiPolicy.status];
+  if (aiPolicyRule === 'allow') {
+    checks.push({
+      label: 'AI Contribution & Training Policy',
+      passed: true,
+      severity: 'pass',
+      detail: `${aiMeta.label} - ${aiPolicy.summary}`,
+    });
+  } else if (aiPolicyRule === 'review') {
+    checks.push({
+      label: 'AI Contribution & Training Policy',
+      passed: false,
+      severity: 'warn',
+      detail: `${aiMeta.label} flagged for engineering governance review - ${aiPolicy.summary}`,
+    });
+  } else {
+    checks.push({
+      label: 'AI Contribution & Training Policy',
+      passed: false,
+      severity: 'fail',
+      detail: `${aiMeta.label} is blocked by ecosystem AI policy - ${aiPolicy.summary}`,
+    });
+  }
+
   const hasFail = checks.some((c) => c.severity === 'fail');
   const hasWarn = checks.some((c) => c.severity === 'warn');
 
@@ -189,7 +219,9 @@ export function evaluateRepoCompatibility(
     status = 'restricted';
     summary = repo.isArchived
       ? 'Restricted - archived repository'
-      : `Restricted - ${license.spdxId} blocked by policy`;
+      : licenseRule === 'block'
+      ? `Restricted - ${license.spdxId} blocked by policy`
+      : `Restricted - AI policy (${aiMeta.label}) blocked by policy`;
   } else if (hasWarn) {
     status = 'review';
     const firstWarn = checks.find((c) => c.severity === 'warn');
@@ -203,6 +235,8 @@ export function evaluateRepoCompatibility(
     status,
     licenseCategory: license.category,
     licenseRule,
+    aiPolicyStatus: aiPolicy.status as AiPolicyStatus,
+    aiPolicyRule,
     matchesLanguage,
     matchesFramework,
     checks,
@@ -286,6 +320,14 @@ export function filterAndSortRepos(
     }
 
     if (filters.licenseCategory !== 'all' && evaluation.licenseCategory !== filters.licenseCategory) {
+      return false;
+    }
+
+    if (
+      filters.aiPolicy &&
+      filters.aiPolicy !== 'all' &&
+      getRepoAiPolicy(repo).status !== filters.aiPolicy
+    ) {
       return false;
     }
 

@@ -118,6 +118,7 @@ const DEFAULT_FILTERS: RepoFilterState = {
   framework: 'all',
   licenseSpdx: 'all',
   licenseCategory: 'all',
+  aiPolicy: 'all',
   compatibility: 'all',
   trendingWindow: 'weekly',
   sortBy: 'trending',
@@ -192,6 +193,20 @@ function loadStoredPolicy(): EcosystemPolicy {
         ...DEFAULT_ECOSYSTEM_POLICY.licenseRules,
         ...(parsed.licenseRules ?? {}),
       },
+      aiPolicyRules: {
+        ...(DEFAULT_ECOSYSTEM_POLICY.aiPolicyRules ?? {
+          'ai-friendly': 'allow',
+          'disclosure-required': 'allow',
+          'human-only': 'review',
+          'no-training': 'review',
+          unspecified: 'allow',
+        }),
+        ...(parsed.aiPolicyRules ?? {}),
+      },
+      aiPolicyStatement:
+        typeof parsed.aiPolicyStatement === 'string' && parsed.aiPolicyStatement.trim().length > 0
+          ? parsed.aiPolicyStatement.trim()
+          : DEFAULT_ECOSYSTEM_POLICY.aiPolicyStatement,
       autoTriageRules: Array.isArray(parsed.autoTriageRules)
         ? sanitizeAutoTriageRules(parsed.autoTriageRules)
         : DEFAULT_ECOSYSTEM_POLICY.autoTriageRules,
@@ -1255,6 +1270,8 @@ export default function App() {
               <RepoTable
                 evaluatedRepos={filteredEvaluatedRepos}
                 allEvaluatedRepos={allEvaluatedRepos}
+                policy={policy}
+                onOpenPolicyView={() => setActiveView('policy')}
                 filters={filters}
                 onUpdateFilters={handleUpdateFilters}
                 onResetFilters={handleResetFilters}

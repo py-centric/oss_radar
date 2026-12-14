@@ -6,9 +6,16 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react';
+import {
+  AI_POLICY_META,
+  AI_POLICY_STATUSES,
+  DEFAULT_AI_POLICY_STATEMENT,
+  getPolicyAiRules,
+} from '../data/aiPolicies';
 import { LICENSE_CATEGORY_LABELS } from '../data/licenses';
 import { ALL_FRAMEWORKS, ALL_LANGUAGES } from '../data/repositories';
 import type {
+  AiPolicyStatus,
   EcosystemPolicy,
   LicenseCategory,
   PolicyRuleAction,
@@ -144,6 +151,18 @@ export function PolicyEditorView({
       },
     });
   };
+
+  const updateAiPolicyRule = (status: AiPolicyStatus, action: PolicyRuleAction) => {
+    onChangePolicy({
+      ...policy,
+      aiPolicyRules: {
+        ...getPolicyAiRules(policy),
+        [status]: action,
+      },
+    });
+  };
+
+  const effectiveAiRules = getPolicyAiRules(policy);
 
   return (
     <div className="space-y-6 w-full">
@@ -306,6 +325,92 @@ export function PolicyEditorView({
                         aria-pressed={active}
                         className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                           active ? activeColor : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                        }`}
+                      >
+                        {act.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* AI Contribution & Training Governance */}
+      <section
+        data-testid="ai-policy-editor-section"
+        className="liquid-glass rounded-xl overflow-hidden"
+      >
+        <div className="px-6 py-4 border-b border-slate-200/70 dark:border-white/[0.08]">
+          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-slate-100">
+            AI Contribution &amp; Training Governance
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+            Publish your organization AI policy statement and configure how upstream repository AI contribution and training terms affect adoption verdicts.
+          </p>
+        </div>
+
+        <div className="px-6 py-4 border-b border-slate-200/70 dark:border-white/[0.08] space-y-2">
+          <label
+            htmlFor="policy-ai-statement"
+            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+          >
+            Organization AI Policy Statement
+          </label>
+          <textarea
+            id="policy-ai-statement"
+            rows={2}
+            value={policy.aiPolicyStatement ?? DEFAULT_AI_POLICY_STATEMENT}
+            onChange={(e) =>
+              onChangePolicy({ ...policy, aiPolicyStatement: e.target.value })
+            }
+            className="w-full px-3 py-2 text-xs liquid-glass-sub rounded-lg text-slate-900 dark:text-slate-100 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
+          />
+        </div>
+
+        <div className="divide-y divide-slate-200/70 dark:divide-white/[0.08]">
+          {AI_POLICY_STATUSES.map((status) => {
+            const meta = AI_POLICY_META[status];
+            const currentRule = effectiveAiRules[status];
+            return (
+              <div
+                key={status}
+                className="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              >
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                    {meta.label}
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                    {meta.description}
+                  </p>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label={`${meta.label} AI policy rule`}
+                  className="inline-flex items-center p-1 liquid-glass-sub rounded-lg shrink-0 self-start sm:self-center"
+                >
+                  {POLICY_ACTIONS.map((act) => {
+                    const active = currentRule === act.value;
+                    const activeColor =
+                      act.value === 'allow'
+                        ? 'bg-white dark:bg-slate-700 text-emerald-700 dark:text-emerald-400 shadow-xs'
+                        : act.value === 'review'
+                        ? 'bg-white dark:bg-slate-700 text-amber-700 dark:text-amber-400 shadow-xs'
+                        : 'bg-white dark:bg-slate-700 text-red-700 dark:text-red-400 shadow-xs';
+                    return (
+                      <button
+                        key={act.value}
+                        type="button"
+                        onClick={() => updateAiPolicyRule(status, act.value)}
+                        aria-pressed={active}
+                        className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                          active
+                            ? activeColor
+                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                         }`}
                       >
                         {act.label}

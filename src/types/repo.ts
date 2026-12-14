@@ -7,6 +7,22 @@ export type LicenseCategory =
 
 export type PolicyRuleAction = 'allow' | 'review' | 'block';
 
+export type AiPolicyStatus =
+  | 'ai-friendly'
+  | 'disclosure-required'
+  | 'human-only'
+  | 'no-training'
+  | 'unspecified';
+
+export interface RepoAiPolicy {
+  status: AiPolicyStatus;
+  summary: string;
+  policyUrl?: string;
+  allowsAiPrs: boolean | null;
+  allowsModelTraining: boolean | null;
+  verifiedAt?: string;
+}
+
 export type CompatibilityStatus = 'adopt' | 'review' | 'restricted';
 
 export type TrendingWindow = 'daily' | 'weekly' | 'monthly';
@@ -96,6 +112,7 @@ export interface Repository {
   hubSearchQuery: string;
   source: 'curated' | 'github-live' | 'gitlab-live' | 'bitbucket-live' | 'codeberg-live';
   governance?: RepoGovernance;
+  aiPolicy?: RepoAiPolicy;
 }
 
 export type AutoTriageAction = 'shortlist' | 'reject';
@@ -123,6 +140,8 @@ export interface EcosystemPolicy {
   minStars: number;
   maxDaysSinceCommit: number;
   requireSecurityPolicy: boolean;
+  aiPolicyRules?: Record<AiPolicyStatus, PolicyRuleAction>;
+  aiPolicyStatement?: string;
   autoTriageRules?: AutoTriageRule[];
 }
 
@@ -137,6 +156,8 @@ export interface CompatibilityEvaluation {
   status: CompatibilityStatus;
   licenseCategory: LicenseCategory;
   licenseRule: PolicyRuleAction;
+  aiPolicyStatus: AiPolicyStatus;
+  aiPolicyRule: PolicyRuleAction;
   matchesLanguage: boolean;
   matchesFramework: boolean;
   checks: CompatibilityCheck[];
@@ -157,6 +178,7 @@ export interface RepoFilterState {
   framework: string;
   licenseSpdx: string;
   licenseCategory: LicenseCategory | 'all';
+  aiPolicy?: AiPolicyStatus | 'all';
   compatibility: CompatibilityStatus | 'all';
   trendingWindow: TrendingWindow;
   sortBy: SortField;

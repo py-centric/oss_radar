@@ -1,5 +1,6 @@
 import type { EcosystemPolicy, Repository } from '../types/repo';
 import { DEFAULT_AUTO_TRIAGE_RULES } from '../utils/triageRules';
+import { DEFAULT_AI_POLICY_RULES, DEFAULT_AI_POLICY_STATEMENT } from './aiPolicies';
 
 export const DEFAULT_ECOSYSTEM_POLICY: EcosystemPolicy = {
   organizationName: 'Core Platform Engineering',
@@ -15,6 +16,8 @@ export const DEFAULT_ECOSYSTEM_POLICY: EcosystemPolicy = {
   minStars: 5000,
   maxDaysSinceCommit: 30,
   requireSecurityPolicy: true,
+  aiPolicyRules: { ...DEFAULT_AI_POLICY_RULES },
+  aiPolicyStatement: DEFAULT_AI_POLICY_STATEMENT,
   autoTriageRules: DEFAULT_AUTO_TRIAGE_RULES,
 };
 
@@ -58,6 +61,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 148,
       summary: 'Creator-led governance with a strong multi-company core team.',
     },
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Requires disclosure and maintainer comprehension for AI-assisted PRs.',
+      policyUrl: 'https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'facebook/react',
@@ -82,6 +93,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Meta Open Source',
     hubSearchQuery: 'Meta Headquarters Menlo Park California',
     source: 'curated',
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Contributors must verify and disclose machine-generated PR changes.',
+      policyUrl: 'https://github.com/facebook/react/blob/main/CONTRIBUTING.md',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'tailwindlabs/tailwindcss',
@@ -122,6 +141,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 46,
       summary: 'Commercial studio stewardship with founder design authority.',
     },
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'MIT permissive library welcoming AI-assisted tooling and PRs with tests.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'astral-sh/ruff',
@@ -146,6 +172,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Astral',
     hubSearchQuery: 'San Francisco California tech hub',
     source: 'curated',
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'Permissive Rust Python tooling welcoming verified AI-assisted contributions.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'fastapi/fastapi',
@@ -186,6 +219,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 64,
       summary: 'High single-maintainer concentration with active community triage.',
     },
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'AI-assisted PRs allowed when benchmarked, minimal, and clearly disclosed.',
+      policyUrl: 'https://github.com/fastapi/fastapi/blob/master/CONTRIBUTING.md',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'vercel/next.js',
@@ -210,6 +251,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Vercel',
     hubSearchQuery: 'Vercel San Francisco California',
     source: 'curated',
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'Welcomes AI-assisted workflows and integration PRs backed by tests.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'oven-sh/bun',
@@ -250,6 +298,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 89,
       summary: 'Founder-led VC-backed engineering team.',
     },
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'Permissive MIT runtime encouraging AI agent and developer workflow integrations.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'tokio-rs/tokio',
@@ -274,6 +329,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Tokio & Rust Foundation',
     hubSearchQuery: 'Rust Foundation Seattle Washington',
     source: 'curated',
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Soundness-critical Rust PRs require explicit AI disclosure and human sign-off.',
+      policyUrl: 'https://github.com/tokio-rs/tokio/blob/master/CONTRIBUTING.md',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'kubernetes/kubernetes',
@@ -306,6 +369,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 820,
       summary: 'Graduated CNCF project governed by elected Steering Committee & SIGs.',
     },
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'CNCF contribution rules require author accountability and AI provenance notes.',
+      policyUrl: 'https://www.kubernetes.dev/docs/guide/pull-requests/',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'duckdb/duckdb',
@@ -330,6 +401,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'DuckDB Foundation',
     hubSearchQuery: 'Centrum Wiskunde & Informatica Amsterdam',
     source: 'curated',
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Requires C++/SQL benchmarks and explicit disclosure of generated patches.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'supabase/supabase',
@@ -354,6 +432,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Supabase Inc.',
     hubSearchQuery: 'Singapore tech hub',
     source: 'curated',
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'Apache-2.0 stack actively supporting AI workflows, pgvector, and LLM apps.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'ollama/ollama',
@@ -378,6 +463,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Ollama',
     hubSearchQuery: 'Palo Alto California',
     source: 'curated',
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'Permissive MIT local LLM runtime built for open-weights AI engineering.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'hashicorp/terraform',
@@ -402,6 +494,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'HashiCorp',
     hubSearchQuery: 'HashiCorp San Francisco California',
     source: 'curated',
+    aiPolicy: {
+      status: 'no-training',
+      summary: 'BSL-1.1 source-available terms limit commercial AI SaaS and derivative training.',
+      allowsAiPrs: false,
+      allowsModelTraining: false,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'opentofu/opentofu',
@@ -426,6 +525,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Linux Foundation / OpenTofu',
     hubSearchQuery: 'Linux Foundation San Francisco California',
     source: 'curated',
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Linux Foundation stewardship requiring human review and DCO accountability.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'grafana/grafana',
@@ -450,6 +556,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Grafana Labs',
     hubSearchQuery: 'Grafana Labs New York',
     source: 'curated',
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'AGPL-3.0 upstream with CLA and explicit disclosure for generated PRs.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'sveltejs/svelte',
@@ -490,6 +603,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 94,
       summary: 'Creator-led governance with active core maintainer group.',
     },
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Contributors must understand and verify all submitted AI-assisted patches.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'redis/redis',
@@ -514,6 +634,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Redis Ltd.',
     hubSearchQuery: 'Mountain View California',
     source: 'curated',
+    aiPolicy: {
+      status: 'no-training',
+      summary: 'RSALv2/SSPLv1 dual licensing imposes strict commercial and hosted AI restrictions.',
+      allowsAiPrs: false,
+      allowsModelTraining: false,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'valkey-io/valkey',
@@ -538,6 +665,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Linux Foundation / Valkey',
     hubSearchQuery: 'Seattle Washington',
     source: 'curated',
+    aiPolicy: {
+      status: 'no-training',
+      summary: 'BSD-3-Clause Linux Foundation fork; telemetry and training redistribution under review.',
+      allowsAiPrs: true,
+      allowsModelTraining: false,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'shadcn-ui/ui',
@@ -578,6 +712,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 32,
       summary: 'High bus-factor dependency on the founding author.',
     },
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'Copy-paste MIT component primitives explicitly designed for AI UI builders.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'elastic/elasticsearch',
@@ -602,6 +743,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Elastic NV',
     hubSearchQuery: 'Amsterdam Netherlands',
     source: 'curated',
+    aiPolicy: {
+      status: 'no-training',
+      summary: 'ELv2/AGPL-3.0/SSPL commercial terms restrict proprietary model training wrappers.',
+      allowsAiPrs: false,
+      allowsModelTraining: false,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'django/django',
@@ -641,6 +789,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 192,
       summary: 'Foundation-backed with elected Steering Council and paid Fellows.',
     },
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Requires author understanding and explicit disclosure of generative AI patches.',
+      policyUrl: 'https://docs.djangoproject.com/en/dev/internals/contributing/',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'apache/arrow',
@@ -665,6 +821,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Apache Software Foundation',
     hubSearchQuery: 'Apache Software Foundation Wakefield Massachusetts',
     source: 'curated',
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'ASF generative tooling policy requires contributor disclosure in PRs.',
+      policyUrl: 'https://www.apache.org/legal/generative-tooling.html',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'zed-industries/zed',
@@ -689,6 +853,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'Zed Industries',
     hubSearchQuery: 'Boulder Colorado',
     source: 'curated',
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'AI-native editor encouraging agentic coding workflows with standard CLA.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'denoland/deno',
@@ -729,6 +900,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 112,
       summary: 'Company-backed runtime with founder architectural stewardship.',
     },
+    aiPolicy: {
+      status: 'ai-friendly',
+      summary: 'MIT runtime supporting AI sandboxing and TypeScript agent workflows.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'postgres/postgres',
@@ -753,6 +931,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
     maintainerOrg: 'PostgreSQL Global Development Group',
     hubSearchQuery: 'University of California Berkeley California',
     source: 'curated',
+    aiPolicy: {
+      status: 'human-only',
+      summary: 'Maintainers discourage automated or LLM-generated mailing-list patches.',
+      policyUrl: 'https://wiki.postgresql.org/wiki/Submitting_a_Patch',
+      allowsAiPrs: false,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'sqlite/sqlite',
@@ -792,6 +978,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
       topMaintainerSharePct: 62,
       activeContributors90d: 6,
       summary: 'Tightly controlled BDFL core team with very high reliability and low bus factor.',
+    },
+    aiPolicy: {
+      status: 'human-only',
+      summary: 'Core team accepts contributions only from vetted human authors due to IP/testing rigor.',
+      policyUrl: 'https://www.sqlite.org/copyright.html',
+      allowsAiPrs: false,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
     },
   },
   {
@@ -833,6 +1027,14 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 1850,
       summary: 'Canonical BDFL hierarchy backed by hundreds of subsystem maintainers worldwide.',
     },
+    aiPolicy: {
+      status: 'human-only',
+      summary: 'Kernel DCO requires human authorship accountability and bans unvetted AI spam.',
+      policyUrl: 'https://www.kernel.org/doc/html/latest/process/submitting-patches.html',
+      allowsAiPrs: false,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'gitlab:gitlab-org/gitlab',
@@ -864,6 +1066,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       topMaintainerSharePct: 11,
       activeContributors90d: 480,
       summary: 'Corporate-led open-core development with transparent public roadmap on GitLab.com.',
+    },
+    aiPolicy: {
+      status: 'disclosure-required',
+      summary: 'Requires DCO/disclosure and human verification for AI-generated merge requests.',
+      allowsAiPrs: true,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
     },
   },
   {
@@ -897,6 +1106,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 290,
       summary: 'Multi-vendor foundation governance across Intel, AMD, Valve, and Collabora engineers.',
     },
+    aiPolicy: {
+      status: 'human-only',
+      summary: 'Strict driver sign-off prohibits unverified LLM-generated patches.',
+      allowsAiPrs: false,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'gitlab:inkscape/inkscape',
@@ -929,6 +1145,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 78,
       summary: 'Elected Project Leadership Committee under Software Freedom Conservancy.',
     },
+    aiPolicy: {
+      status: 'human-only',
+      summary: 'Vector graphics maintainers ban AI-generated slop PRs without deep manual testing.',
+      allowsAiPrs: false,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'bitbucket:atlassian/aui',
@@ -960,6 +1183,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       topMaintainerSharePct: 28,
       activeContributors90d: 34,
       summary: 'Maintained by Atlassian design systems engineering teams on Bitbucket.',
+    },
+    aiPolicy: {
+      status: 'unspecified',
+      summary: 'No explicit AI contribution or model-training policy published by maintainers.',
+      allowsAiPrs: null,
+      allowsModelTraining: null,
+      verifiedAt: '2026-12-14',
     },
   },
   {
@@ -1001,6 +1231,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       activeContributors90d: 9,
       summary: 'Critical Python data dependency maintained predominantly by a single author.',
     },
+    aiPolicy: {
+      status: 'unspecified',
+      summary: 'No formal generative AI PR or training policy published in repository.',
+      allowsAiPrs: null,
+      allowsModelTraining: null,
+      verifiedAt: '2026-12-14',
+    },
   },
   {
     id: 'codeberg:forgejo/forgejo',
@@ -1032,6 +1269,13 @@ export const CURATED_REPOSITORIES: Repository[] = [
       topMaintainerSharePct: 21,
       activeContributors90d: 118,
       summary: 'Non-profit democratic governance stewarded by Codeberg e.V.',
+    },
+    aiPolicy: {
+      status: 'human-only',
+      summary: 'Community forge strongly restricts automated LLM pull requests on Codeberg.',
+      allowsAiPrs: false,
+      allowsModelTraining: true,
+      verifiedAt: '2026-12-14',
     },
   },
 ];
