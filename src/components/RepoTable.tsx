@@ -922,7 +922,7 @@ export function RepoTable({
                       key={repo.id}
                       className={`hover:bg-white/65 dark:hover:bg-white/[0.045] transition-colors duration-150 group row-stagger-enter ${staggerClass}`}
                     >
-                      <td className="py-3.5 pl-5 pr-3 align-top max-w-sm">
+                      <td className="py-3.5 pl-5 pr-3 align-top max-w-md xl:max-w-xl">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                           <button
                             type="button"

@@ -146,7 +146,7 @@ export function PolicyEditorView({
   };
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 w-full">
       {/* Live Policy Impact & JSON Portability Bar */}
       <section className="liquid-glass rounded-xl p-5 space-y-4">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">

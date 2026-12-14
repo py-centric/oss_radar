@@ -1217,17 +1217,13 @@ export default function App() {
             </div>
           </header>
 
-          <main className="flex-1 px-4 sm:px-6 lg:px-8 py-6 lg:py-8 max-w-[1440px] w-full mx-auto space-y-6">
-            <div
-              className={`flex flex-col xl:flex-row xl:items-end justify-between gap-4 ${
-                activeView === 'policy' ? 'max-w-5xl' : ''
-              }`}
-            >
+          <main className="flex-1 px-3 sm:px-5 lg:px-6 py-5 lg:py-6 max-w-[96%] w-full mx-auto space-y-6">
+            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
               <div className="space-y-1 min-w-0">
                 <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
                   {currentMeta.heading}
                 </h1>
-                <p className="text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+                <p className="text-sm text-slate-600 dark:text-slate-400 max-w-4xl">
                   {currentMeta.subtitle}
                 </p>
               </div>
