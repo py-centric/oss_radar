@@ -5,9 +5,9 @@
   "type": "module",
   "license": "AGPL-3.0-only",
   "scripts": {
-    "dev": "tsx server.ts",
+    "dev": "bun server.ts",
     "dev:vite": "vite --host 127.0.0.1",
-    "start": "tsx server.ts",
+    "start": "bun server.ts",
     "start:prod": "node server.js",
     "build": "vite build",
     "build:afrihost": "bun run build && bun run build:server",
@@ -17,8 +17,8 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build --bundles deb,appimage",
-    "test": "vitest run",
-    "test:legacy": "tsx --test \"src/**/*.test.ts\"",
+    "test": "bun test",
+    "test:legacy": "bun test",
     "clean": "rm -rf dist dist-desktop server.js src-tauri/target",
     "lint": "tsc --noEmit"
   },
