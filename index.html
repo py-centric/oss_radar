@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSS Radar - Open Source Git Repository &amp; Ecosystem Tracker</title>
+    <meta
+      name="description"
+      content="Track trending open-source Git repositories, filter by language, framework, and SPDX license, and evaluate compatibility for your engineering ecosystem."
+    />
+    <meta property="og:title" content="OSS Radar - Open Source Git Repository &amp; Ecosystem Tracker" />
+    <meta
+      property="og:description"
+      content="Track trending open-source Git repositories, filter by language, framework, and SPDX license, and evaluate compatibility for your engineering ecosystem."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem('oss_radar_theme_v1');
+          var isDark =
+            pref === 'dark' ||
+            (pref === 'system' &&
+              typeof window.matchMedia === 'function' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="carbon-canvas text-slate-900 dark:text-slate-100 antialiased selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/60 dark:selection:text-blue-100 transition-colors duration-150">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

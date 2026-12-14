@@ -1,0 +1,16 @@
+[project]
+name = "oss-radar"
+version = "0.1.0"
+layer = "L3"
+engagement_tier = "internal"
+license_posture = "osi-strong-copyleft"
+license = "AGPL-3.0-only"
+proprietary = false
+visibility = "public"
+allow_forking = true
+kind = "product"
+description = "Installable OSS Radar desktop and Afrihost web application."
+
+[documentation]
+manifest = "docs.manifest.json"
+docuverse_project = "oss-radar"

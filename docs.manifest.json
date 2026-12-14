@@ -1,0 +1,55 @@
+{
+  "$schema": "https://pycentric.net/schemas/docs-manifest-v1.json",
+  "schemaVersion": "1.0",
+  "project": {
+    "id": "oss-radar",
+    "name": "OSS Radar",
+    "version": "0.1.0",
+    "layer": "L3",
+    "engagementTier": "internal",
+    "licensePosture": "proprietary-commercial",
+    "license": "LicenseRef-PyCentric-Proprietary",
+    "sensitivity": "internal",
+    "description": "Open-source repository discovery, license policy, SBOM, and adoption workflow.",
+    "repository": "https://github.com/pycentric/oss-radar"
+  },
+  "entrypoints": {
+    "overview": "README.md",
+    "documentation": "README.md",
+    "architecture": ".pc_sitemap/arch-ir.json",
+    "architectureReceipt": ".pc_sitemap/arch.arch-receipt.json"
+  },
+  "sources": [
+    {
+      "id": "readme",
+      "kind": "markdown",
+      "path": "README.md",
+      "sensitivity": "internal"
+    },
+    {
+      "id": "privacy",
+      "kind": "markdown",
+      "path": "PRIVACY.md",
+      "sensitivity": "internal",
+      "optional": true
+    },
+    {
+      "id": "legal",
+      "kind": "markdown",
+      "path": "LEGAL.md",
+      "sensitivity": "internal",
+      "optional": true
+    },
+    {
+      "id": "architecture-ir",
+      "kind": "pc-sitemap-arch-ir",
+      "path": ".pc_sitemap/arch-ir.json",
+      "sensitivity": "internal"
+    }
+  ],
+  "links": {
+    "docuverse": "http://127.0.0.1:3102",
+    "ossRadar": "http://127.0.0.1:3103",
+    "pcSitemap": "http://127.0.0.1:43475"
+  }
+}

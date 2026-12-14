@@ -1,0 +1,6 @@
+{
+  "name": "OSS Radar",
+  "description": "Open-source Git repository tracker with trending projects, language, framework, and license compatibility filtering for engineering ecosystems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

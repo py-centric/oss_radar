@@ -1,0 +1,16 @@
+{
+  "schema_version": "pc-sitemap.receipt/v1",
+  "tool_version": "1.1.0",
+  "repo_commit_sha": null,
+  "json_sha256": "dea3b6e48bdd85b4c97cae9c7f6680c9c4053845bc3c63e8951dce7591b376a4",
+  "html_sha256": null,
+  "gates": {
+    "schema": true,
+    "provenance": true,
+    "zero_cdn": true,
+    "zero_em_dash": true,
+    "xss_escape": true,
+    "zero_telemetry": true
+  },
+  "verdict": "PASS"
+}

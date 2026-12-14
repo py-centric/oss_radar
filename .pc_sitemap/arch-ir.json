@@ -1,0 +1,3706 @@
+{
+  "schema_version": "pc-sitemap.arch/v1",
+  "generated_at": "2026-12-12T15:21:14.406620857Z",
+  "provenance": {
+    "root": "/home/v/Projects/tmp/oss",
+    "commit_sha": null,
+    "dirty": false
+  },
+  "nodes": [
+    {
+      "id": "screen:/app",
+      "kind": "CLIENT_SCREEN",
+      "label": "/App",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "App.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/App",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 40,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/analyticstooltips",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/AnalyticsTooltips",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/AnalyticsTooltips.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/AnalyticsTooltips",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 136,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/analyticsview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/AnalyticsView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/AnalyticsView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/AnalyticsView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 232,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/auditpdfexportmodal",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/AuditPdfExportModal",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/AuditPdfExportModal.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/AuditPdfExportModal",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 328,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/autotriagerulespanel",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/AutoTriageRulesPanel",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/AutoTriageRulesPanel.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/AutoTriageRulesPanel",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 424,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/cumulativestartimelinechart",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/CumulativeStarTimelineChart",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/CumulativeStarTimelineChart.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/CumulativeStarTimelineChart",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 520,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/ecosystemhealthwidget",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/EcosystemHealthWidget",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/EcosystemHealthWidget.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/EcosystemHealthWidget",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 616,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/ecosystemmapview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/EcosystemMapView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/EcosystemMapView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/EcosystemMapView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 712,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/enterprisecopyleftmatrixview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/EnterpriseCopyleftMatrixView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/EnterpriseCopyleftMatrixView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/EnterpriseCopyleftMatrixView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 808,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/githubconfigmodal",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/GitHubConfigModal",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/GitHubConfigModal.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/GitHubConfigModal",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 904,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/gitsearchmodal",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/GitSearchModal",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/GitSearchModal.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/GitSearchModal",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1000,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/languagestackdistributionwidget",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/LanguageStackDistributionWidget",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/LanguageStackDistributionWidget.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/LanguageStackDistributionWidget",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1096,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/licensematrixview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/LicenseMatrixView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/LicenseMatrixView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/LicenseMatrixView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1192,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/licenseriskheadersummary",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/LicenseRiskHeaderSummary",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/LicenseRiskHeaderSummary.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/LicenseRiskHeaderSummary",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1288,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/maintainerriskchart",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/MaintainerRiskChart",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/MaintainerRiskChart.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/MaintainerRiskChart",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1384,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/policyauditorpanel",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/PolicyAuditorPanel",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/PolicyAuditorPanel.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/PolicyAuditorPanel",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1480,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/policyeditorview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/PolicyEditorView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/PolicyEditorView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/PolicyEditorView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1576,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/preferencesmodal",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/PreferencesModal",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/PreferencesModal.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/PreferencesModal",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1672,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/repocommithistorychart",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoCommitHistoryChart",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoCommitHistoryChart.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoCommitHistoryChart",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1768,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/repocomparisonmodal",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoComparisonModal",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoComparisonModal.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoComparisonModal",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1864,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/repocompliancebadgewidget",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoComplianceBadgeWidget",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoComplianceBadgeWidget.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoComplianceBadgeWidget",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 1960,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/repocontributorprwidget",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoContributorPrWidget",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoContributorPrWidget.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoContributorPrWidget",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2056,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/repoinspectordrawer",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoInspectorDrawer",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoInspectorDrawer.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoInspectorDrawer",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2152,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/reposecurityadvisorywidget",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoSecurityAdvisoryWidget",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoSecurityAdvisoryWidget.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoSecurityAdvisoryWidget",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2248,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/repotable",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RepoTable",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RepoTable.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RepoTable",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2344,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/risingtrendschart",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/RisingTrendsChart",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/RisingTrendsChart.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/RisingTrendsChart",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2440,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/sbomexportmodal",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/SbomExportModal",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/SbomExportModal.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/SbomExportModal",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2536,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/shortliststarvelocitychart",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/ShortlistStarVelocityChart",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/ShortlistStarVelocityChart.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/ShortlistStarVelocityChart",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2632,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/shortlistview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/ShortlistView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/ShortlistView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/ShortlistView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2728,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/sidebar",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/Sidebar",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/Sidebar.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/Sidebar",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2824,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/components/webhookconfigview",
+      "kind": "CLIENT_SCREEN",
+      "label": "/components/WebhookConfigView",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "components/WebhookConfigView.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/components/WebhookConfigView",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 2920,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/data/licenses",
+      "kind": "CLIENT_SCREEN",
+      "label": "/data/licenses",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "data/licenses.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/data/licenses",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3016,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/data/repositories",
+      "kind": "CLIENT_SCREEN",
+      "label": "/data/repositories",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "data/repositories.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/data/repositories",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3112,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/main",
+      "kind": "CLIENT_SCREEN",
+      "label": "/main",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "main.tsx",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/main",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3208,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/types/repo",
+      "kind": "CLIENT_SCREEN",
+      "label": "/types/repo",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "types/repo.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/types/repo",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3304,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/analytics",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/analytics",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/analytics.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/analytics",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3400,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/analytics.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/analytics.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/analytics.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/analytics.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3496,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/chartmotion",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/chartMotion",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/chartMotion.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/chartMotion",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3592,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/commithistory",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/commitHistory",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/commitHistory.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/commitHistory",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3688,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/commithistory.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/commitHistory.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/commitHistory.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/commitHistory.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3784,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/compliancebadge",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/complianceBadge",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/complianceBadge.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/complianceBadge",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3880,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/compliancebadge.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/complianceBadge.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/complianceBadge.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/complianceBadge.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 3976,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/contributormetrics",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/contributorMetrics",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/contributorMetrics.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/contributorMetrics",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4072,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/contributormetrics.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/contributorMetrics.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/contributorMetrics.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/contributorMetrics.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4168,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/ecosystem",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/ecosystem",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/ecosystem.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/ecosystem",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4264,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/ecosystem.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/ecosystem.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/ecosystem.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/ecosystem.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4360,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/enterprisecopyleftmatrix",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/enterpriseCopyleftMatrix",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/enterpriseCopyleftMatrix.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/enterpriseCopyleftMatrix",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4456,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/enterprisecopyleftmatrix.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/enterpriseCopyleftMatrix.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/enterpriseCopyleftMatrix.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/enterpriseCopyleftMatrix.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4552,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/githubconfig",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/githubConfig",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/githubConfig.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/githubConfig",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4648,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/githubconfig.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/githubConfig.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/githubConfig.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/githubConfig.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4744,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/licensematrix",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/licenseMatrix",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/licenseMatrix.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/licenseMatrix",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4840,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/licensematrix.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/licenseMatrix.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/licenseMatrix.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/licenseMatrix.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 4936,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/pdfauditreport",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/pdfAuditReport",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/pdfAuditReport.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/pdfAuditReport",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5032,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/pdfauditreport.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/pdfAuditReport.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/pdfAuditReport.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/pdfAuditReport.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5128,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/platforms",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/platforms",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/platforms.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/platforms",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5224,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/platforms.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/platforms.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/platforms.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/platforms.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5320,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/policyaudit",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/policyAudit",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/policyAudit.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/policyAudit",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5416,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/policyjson",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/policyJson",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/policyJson.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/policyJson",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5512,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/preferences",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/preferences",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/preferences.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/preferences",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5608,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/preferences.vitest",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/preferences.vitest",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/preferences.vitest.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/preferences.vitest",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5704,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/presets",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/presets",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/presets.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/presets",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5800,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/presets.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/presets.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/presets.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/presets.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5896,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/repoworkflow",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/repoWorkflow",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/repoWorkflow.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/repoWorkflow",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 5992,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/repoworkflow.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/repoWorkflow.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/repoWorkflow.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/repoWorkflow.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6088,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/sbom",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/sbom",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/sbom.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/sbom",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6184,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/sbom.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/sbom.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/sbom.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/sbom.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6280,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/sbompdf",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/sbomPdf",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/sbomPdf.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/sbomPdf",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6376,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/sbompdf.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/sbomPdf.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/sbomPdf.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/sbomPdf.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6472,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/securityadvisories",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/securityAdvisories",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/securityAdvisories.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/securityAdvisories",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6568,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/securityadvisories.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/securityAdvisories.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/securityAdvisories.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/securityAdvisories.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6664,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/shortlistfilter",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/shortlistFilter",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/shortlistFilter.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/shortlistFilter",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6760,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/shortlistfilter.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/shortlistFilter.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/shortlistFilter.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/shortlistFilter.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6856,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/tags",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/tags",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/tags.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/tags",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 6952,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/tags.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/tags.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/tags.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/tags.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7048,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/theme",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/theme",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/theme.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/theme",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7144,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/theme.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/theme.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/theme.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/theme.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7240,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/triagerules",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/triageRules",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/triageRules.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/triageRules",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7336,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/triagerules.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/triageRules.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/triageRules.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/triageRules.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7432,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/webhooks",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/webhooks",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/webhooks.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/webhooks",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7528,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    {
+      "id": "screen:/utils/webhooks.test",
+      "kind": "CLIENT_SCREEN",
+      "label": "/utils/webhooks.test",
+      "trust_zone": "PUBLIC",
+      "pii": false,
+      "evidence": [
+        {
+          "file": "utils/webhooks.test.ts",
+          "line_start": 1
+        }
+      ],
+      "attrs": {
+        "methods": "GET",
+        "path": "/utils/webhooks.test",
+        "source_type": "NEXTJS_WEB",
+        "tags": "nextjs,web,frontend"
+      },
+      "layout": {
+        "x": 40,
+        "y": 7624,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    }
+  ],
+  "edges": [],
+  "findings": [
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/app",
+      "message": "Orphan client screen 'screen:/app' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/analyticstooltips",
+      "message": "Orphan client screen 'screen:/components/analyticstooltips' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/analyticsview",
+      "message": "Orphan client screen 'screen:/components/analyticsview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/auditpdfexportmodal",
+      "message": "Orphan client screen 'screen:/components/auditpdfexportmodal' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/autotriagerulespanel",
+      "message": "Orphan client screen 'screen:/components/autotriagerulespanel' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/cumulativestartimelinechart",
+      "message": "Orphan client screen 'screen:/components/cumulativestartimelinechart' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/ecosystemhealthwidget",
+      "message": "Orphan client screen 'screen:/components/ecosystemhealthwidget' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/ecosystemmapview",
+      "message": "Orphan client screen 'screen:/components/ecosystemmapview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/enterprisecopyleftmatrixview",
+      "message": "Orphan client screen 'screen:/components/enterprisecopyleftmatrixview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/githubconfigmodal",
+      "message": "Orphan client screen 'screen:/components/githubconfigmodal' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/gitsearchmodal",
+      "message": "Orphan client screen 'screen:/components/gitsearchmodal' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/languagestackdistributionwidget",
+      "message": "Orphan client screen 'screen:/components/languagestackdistributionwidget' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/licensematrixview",
+      "message": "Orphan client screen 'screen:/components/licensematrixview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/licenseriskheadersummary",
+      "message": "Orphan client screen 'screen:/components/licenseriskheadersummary' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/maintainerriskchart",
+      "message": "Orphan client screen 'screen:/components/maintainerriskchart' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/policyauditorpanel",
+      "message": "Orphan client screen 'screen:/components/policyauditorpanel' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/policyeditorview",
+      "message": "Orphan client screen 'screen:/components/policyeditorview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/preferencesmodal",
+      "message": "Orphan client screen 'screen:/components/preferencesmodal' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/repocommithistorychart",
+      "message": "Orphan client screen 'screen:/components/repocommithistorychart' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/repocomparisonmodal",
+      "message": "Orphan client screen 'screen:/components/repocomparisonmodal' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/repocompliancebadgewidget",
+      "message": "Orphan client screen 'screen:/components/repocompliancebadgewidget' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/repocontributorprwidget",
+      "message": "Orphan client screen 'screen:/components/repocontributorprwidget' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/repoinspectordrawer",
+      "message": "Orphan client screen 'screen:/components/repoinspectordrawer' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/reposecurityadvisorywidget",
+      "message": "Orphan client screen 'screen:/components/reposecurityadvisorywidget' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/repotable",
+      "message": "Orphan client screen 'screen:/components/repotable' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/risingtrendschart",
+      "message": "Orphan client screen 'screen:/components/risingtrendschart' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/sbomexportmodal",
+      "message": "Orphan client screen 'screen:/components/sbomexportmodal' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/shortliststarvelocitychart",
+      "message": "Orphan client screen 'screen:/components/shortliststarvelocitychart' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/shortlistview",
+      "message": "Orphan client screen 'screen:/components/shortlistview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/sidebar",
+      "message": "Orphan client screen 'screen:/components/sidebar' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/components/webhookconfigview",
+      "message": "Orphan client screen 'screen:/components/webhookconfigview' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/data/licenses",
+      "message": "Orphan client screen 'screen:/data/licenses' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/data/repositories",
+      "message": "Orphan client screen 'screen:/data/repositories' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/main",
+      "message": "Orphan client screen 'screen:/main' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/types/repo",
+      "message": "Orphan client screen 'screen:/types/repo' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/analytics",
+      "message": "Orphan client screen 'screen:/utils/analytics' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/analytics.test",
+      "message": "Orphan client screen 'screen:/utils/analytics.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/chartmotion",
+      "message": "Orphan client screen 'screen:/utils/chartmotion' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/commithistory",
+      "message": "Orphan client screen 'screen:/utils/commithistory' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/commithistory.test",
+      "message": "Orphan client screen 'screen:/utils/commithistory.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/compliancebadge",
+      "message": "Orphan client screen 'screen:/utils/compliancebadge' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/compliancebadge.test",
+      "message": "Orphan client screen 'screen:/utils/compliancebadge.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/contributormetrics",
+      "message": "Orphan client screen 'screen:/utils/contributormetrics' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/contributormetrics.test",
+      "message": "Orphan client screen 'screen:/utils/contributormetrics.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/ecosystem",
+      "message": "Orphan client screen 'screen:/utils/ecosystem' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/ecosystem.test",
+      "message": "Orphan client screen 'screen:/utils/ecosystem.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/enterprisecopyleftmatrix",
+      "message": "Orphan client screen 'screen:/utils/enterprisecopyleftmatrix' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/enterprisecopyleftmatrix.test",
+      "message": "Orphan client screen 'screen:/utils/enterprisecopyleftmatrix.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/githubconfig",
+      "message": "Orphan client screen 'screen:/utils/githubconfig' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/githubconfig.test",
+      "message": "Orphan client screen 'screen:/utils/githubconfig.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/licensematrix",
+      "message": "Orphan client screen 'screen:/utils/licensematrix' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/licensematrix.test",
+      "message": "Orphan client screen 'screen:/utils/licensematrix.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/pdfauditreport",
+      "message": "Orphan client screen 'screen:/utils/pdfauditreport' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/pdfauditreport.test",
+      "message": "Orphan client screen 'screen:/utils/pdfauditreport.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/platforms",
+      "message": "Orphan client screen 'screen:/utils/platforms' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/platforms.test",
+      "message": "Orphan client screen 'screen:/utils/platforms.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/policyaudit",
+      "message": "Orphan client screen 'screen:/utils/policyaudit' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/policyjson",
+      "message": "Orphan client screen 'screen:/utils/policyjson' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/preferences",
+      "message": "Orphan client screen 'screen:/utils/preferences' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/preferences.vitest",
+      "message": "Orphan client screen 'screen:/utils/preferences.vitest' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/presets",
+      "message": "Orphan client screen 'screen:/utils/presets' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/presets.test",
+      "message": "Orphan client screen 'screen:/utils/presets.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/repoworkflow",
+      "message": "Orphan client screen 'screen:/utils/repoworkflow' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/repoworkflow.test",
+      "message": "Orphan client screen 'screen:/utils/repoworkflow.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/sbom",
+      "message": "Orphan client screen 'screen:/utils/sbom' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/sbom.test",
+      "message": "Orphan client screen 'screen:/utils/sbom.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/sbompdf",
+      "message": "Orphan client screen 'screen:/utils/sbompdf' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/sbompdf.test",
+      "message": "Orphan client screen 'screen:/utils/sbompdf.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/securityadvisories",
+      "message": "Orphan client screen 'screen:/utils/securityadvisories' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/securityadvisories.test",
+      "message": "Orphan client screen 'screen:/utils/securityadvisories.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/shortlistfilter",
+      "message": "Orphan client screen 'screen:/utils/shortlistfilter' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/shortlistfilter.test",
+      "message": "Orphan client screen 'screen:/utils/shortlistfilter.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/tags",
+      "message": "Orphan client screen 'screen:/utils/tags' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/tags.test",
+      "message": "Orphan client screen 'screen:/utils/tags.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/theme",
+      "message": "Orphan client screen 'screen:/utils/theme' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/theme.test",
+      "message": "Orphan client screen 'screen:/utils/theme.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/triagerules",
+      "message": "Orphan client screen 'screen:/utils/triagerules' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/triagerules.test",
+      "message": "Orphan client screen 'screen:/utils/triagerules.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/webhooks",
+      "message": "Orphan client screen 'screen:/utils/webhooks' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_005",
+      "severity": "WARN",
+      "node_id": "screen:/utils/webhooks.test",
+      "message": "Orphan client screen 'screen:/utils/webhooks.test' has no inbound navigation or outbound API calls (GL-06)."
+    },
+    {
+      "rule_id": "ARCH_008",
+      "severity": "WARN",
+      "message": "Repository provenance has no commit SHA (not a git repo or git unavailable)."
+    }
+  ],
+  "view_layouts": {
+    "dataflow": {
+      "screen:/app": {
+        "x": 40,
+        "y": 40,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/analyticstooltips": {
+        "x": 40,
+        "y": 136,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/analyticsview": {
+        "x": 40,
+        "y": 232,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/auditpdfexportmodal": {
+        "x": 40,
+        "y": 328,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/autotriagerulespanel": {
+        "x": 40,
+        "y": 424,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/cumulativestartimelinechart": {
+        "x": 40,
+        "y": 520,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/ecosystemhealthwidget": {
+        "x": 40,
+        "y": 616,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/ecosystemmapview": {
+        "x": 40,
+        "y": 712,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/enterprisecopyleftmatrixview": {
+        "x": 40,
+        "y": 808,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/githubconfigmodal": {
+        "x": 40,
+        "y": 904,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/gitsearchmodal": {
+        "x": 40,
+        "y": 1000,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/languagestackdistributionwidget": {
+        "x": 40,
+        "y": 1096,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/licensematrixview": {
+        "x": 40,
+        "y": 1192,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/licenseriskheadersummary": {
+        "x": 40,
+        "y": 1288,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/maintainerriskchart": {
+        "x": 40,
+        "y": 1384,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/policyauditorpanel": {
+        "x": 40,
+        "y": 1480,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/policyeditorview": {
+        "x": 40,
+        "y": 1576,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/preferencesmodal": {
+        "x": 40,
+        "y": 1672,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocommithistorychart": {
+        "x": 40,
+        "y": 1768,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocomparisonmodal": {
+        "x": 40,
+        "y": 1864,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocompliancebadgewidget": {
+        "x": 40,
+        "y": 1960,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocontributorprwidget": {
+        "x": 40,
+        "y": 2056,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repoinspectordrawer": {
+        "x": 40,
+        "y": 2152,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/reposecurityadvisorywidget": {
+        "x": 40,
+        "y": 2248,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repotable": {
+        "x": 40,
+        "y": 2344,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/risingtrendschart": {
+        "x": 40,
+        "y": 2440,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/sbomexportmodal": {
+        "x": 40,
+        "y": 2536,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/shortliststarvelocitychart": {
+        "x": 40,
+        "y": 2632,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/shortlistview": {
+        "x": 40,
+        "y": 2728,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/sidebar": {
+        "x": 40,
+        "y": 2824,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/webhookconfigview": {
+        "x": 40,
+        "y": 2920,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/data/licenses": {
+        "x": 40,
+        "y": 3016,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/data/repositories": {
+        "x": 40,
+        "y": 3112,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/main": {
+        "x": 40,
+        "y": 3208,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/types/repo": {
+        "x": 40,
+        "y": 3304,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/analytics": {
+        "x": 40,
+        "y": 3400,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/analytics.test": {
+        "x": 40,
+        "y": 3496,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/chartmotion": {
+        "x": 40,
+        "y": 3592,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/commithistory": {
+        "x": 40,
+        "y": 3688,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/commithistory.test": {
+        "x": 40,
+        "y": 3784,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/compliancebadge": {
+        "x": 40,
+        "y": 3880,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/compliancebadge.test": {
+        "x": 40,
+        "y": 3976,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/contributormetrics": {
+        "x": 40,
+        "y": 4072,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/contributormetrics.test": {
+        "x": 40,
+        "y": 4168,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/ecosystem": {
+        "x": 40,
+        "y": 4264,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/ecosystem.test": {
+        "x": 40,
+        "y": 4360,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/enterprisecopyleftmatrix": {
+        "x": 40,
+        "y": 4456,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/enterprisecopyleftmatrix.test": {
+        "x": 40,
+        "y": 4552,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/githubconfig": {
+        "x": 40,
+        "y": 4648,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/githubconfig.test": {
+        "x": 40,
+        "y": 4744,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/licensematrix": {
+        "x": 40,
+        "y": 4840,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/licensematrix.test": {
+        "x": 40,
+        "y": 4936,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/pdfauditreport": {
+        "x": 40,
+        "y": 5032,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/pdfauditreport.test": {
+        "x": 40,
+        "y": 5128,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/platforms": {
+        "x": 40,
+        "y": 5224,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/platforms.test": {
+        "x": 40,
+        "y": 5320,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/policyaudit": {
+        "x": 40,
+        "y": 5416,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/policyjson": {
+        "x": 40,
+        "y": 5512,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/preferences": {
+        "x": 40,
+        "y": 5608,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/preferences.vitest": {
+        "x": 40,
+        "y": 5704,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/presets": {
+        "x": 40,
+        "y": 5800,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/presets.test": {
+        "x": 40,
+        "y": 5896,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/repoworkflow": {
+        "x": 40,
+        "y": 5992,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/repoworkflow.test": {
+        "x": 40,
+        "y": 6088,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbom": {
+        "x": 40,
+        "y": 6184,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbom.test": {
+        "x": 40,
+        "y": 6280,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbompdf": {
+        "x": 40,
+        "y": 6376,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbompdf.test": {
+        "x": 40,
+        "y": 6472,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/securityadvisories": {
+        "x": 40,
+        "y": 6568,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/securityadvisories.test": {
+        "x": 40,
+        "y": 6664,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/shortlistfilter": {
+        "x": 40,
+        "y": 6760,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/shortlistfilter.test": {
+        "x": 40,
+        "y": 6856,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/tags": {
+        "x": 40,
+        "y": 6952,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/tags.test": {
+        "x": 40,
+        "y": 7048,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/theme": {
+        "x": 40,
+        "y": 7144,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/theme.test": {
+        "x": 40,
+        "y": 7240,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/triagerules": {
+        "x": 40,
+        "y": 7336,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/triagerules.test": {
+        "x": 40,
+        "y": 7432,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/webhooks": {
+        "x": 40,
+        "y": 7528,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/webhooks.test": {
+        "x": 40,
+        "y": 7624,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    },
+    "erd": {},
+    "runtime": {
+      "screen:/app": {
+        "x": 40,
+        "y": 40,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/analyticstooltips": {
+        "x": 40,
+        "y": 136,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/analyticsview": {
+        "x": 40,
+        "y": 232,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/auditpdfexportmodal": {
+        "x": 40,
+        "y": 328,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/autotriagerulespanel": {
+        "x": 40,
+        "y": 424,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/cumulativestartimelinechart": {
+        "x": 40,
+        "y": 520,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/ecosystemhealthwidget": {
+        "x": 40,
+        "y": 616,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/ecosystemmapview": {
+        "x": 40,
+        "y": 712,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/enterprisecopyleftmatrixview": {
+        "x": 40,
+        "y": 808,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/githubconfigmodal": {
+        "x": 40,
+        "y": 904,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/gitsearchmodal": {
+        "x": 40,
+        "y": 1000,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/languagestackdistributionwidget": {
+        "x": 40,
+        "y": 1096,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/licensematrixview": {
+        "x": 40,
+        "y": 1192,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/licenseriskheadersummary": {
+        "x": 40,
+        "y": 1288,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/maintainerriskchart": {
+        "x": 40,
+        "y": 1384,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/policyauditorpanel": {
+        "x": 40,
+        "y": 1480,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/policyeditorview": {
+        "x": 40,
+        "y": 1576,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/preferencesmodal": {
+        "x": 40,
+        "y": 1672,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocommithistorychart": {
+        "x": 40,
+        "y": 1768,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocomparisonmodal": {
+        "x": 40,
+        "y": 1864,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocompliancebadgewidget": {
+        "x": 40,
+        "y": 1960,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repocontributorprwidget": {
+        "x": 40,
+        "y": 2056,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repoinspectordrawer": {
+        "x": 40,
+        "y": 2152,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/reposecurityadvisorywidget": {
+        "x": 40,
+        "y": 2248,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/repotable": {
+        "x": 40,
+        "y": 2344,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/risingtrendschart": {
+        "x": 40,
+        "y": 2440,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/sbomexportmodal": {
+        "x": 40,
+        "y": 2536,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/shortliststarvelocitychart": {
+        "x": 40,
+        "y": 2632,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/shortlistview": {
+        "x": 40,
+        "y": 2728,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/sidebar": {
+        "x": 40,
+        "y": 2824,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/components/webhookconfigview": {
+        "x": 40,
+        "y": 2920,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/data/licenses": {
+        "x": 40,
+        "y": 3016,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/data/repositories": {
+        "x": 40,
+        "y": 3112,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/main": {
+        "x": 40,
+        "y": 3208,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/types/repo": {
+        "x": 40,
+        "y": 3304,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/analytics": {
+        "x": 40,
+        "y": 3400,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/analytics.test": {
+        "x": 40,
+        "y": 3496,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/chartmotion": {
+        "x": 40,
+        "y": 3592,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/commithistory": {
+        "x": 40,
+        "y": 3688,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/commithistory.test": {
+        "x": 40,
+        "y": 3784,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/compliancebadge": {
+        "x": 40,
+        "y": 3880,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/compliancebadge.test": {
+        "x": 40,
+        "y": 3976,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/contributormetrics": {
+        "x": 40,
+        "y": 4072,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/contributormetrics.test": {
+        "x": 40,
+        "y": 4168,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/ecosystem": {
+        "x": 40,
+        "y": 4264,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/ecosystem.test": {
+        "x": 40,
+        "y": 4360,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/enterprisecopyleftmatrix": {
+        "x": 40,
+        "y": 4456,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/enterprisecopyleftmatrix.test": {
+        "x": 40,
+        "y": 4552,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/githubconfig": {
+        "x": 40,
+        "y": 4648,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/githubconfig.test": {
+        "x": 40,
+        "y": 4744,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/licensematrix": {
+        "x": 40,
+        "y": 4840,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/licensematrix.test": {
+        "x": 40,
+        "y": 4936,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/pdfauditreport": {
+        "x": 40,
+        "y": 5032,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/pdfauditreport.test": {
+        "x": 40,
+        "y": 5128,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/platforms": {
+        "x": 40,
+        "y": 5224,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/platforms.test": {
+        "x": 40,
+        "y": 5320,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/policyaudit": {
+        "x": 40,
+        "y": 5416,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/policyjson": {
+        "x": 40,
+        "y": 5512,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/preferences": {
+        "x": 40,
+        "y": 5608,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/preferences.vitest": {
+        "x": 40,
+        "y": 5704,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/presets": {
+        "x": 40,
+        "y": 5800,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/presets.test": {
+        "x": 40,
+        "y": 5896,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/repoworkflow": {
+        "x": 40,
+        "y": 5992,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/repoworkflow.test": {
+        "x": 40,
+        "y": 6088,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbom": {
+        "x": 40,
+        "y": 6184,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbom.test": {
+        "x": 40,
+        "y": 6280,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbompdf": {
+        "x": 40,
+        "y": 6376,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/sbompdf.test": {
+        "x": 40,
+        "y": 6472,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/securityadvisories": {
+        "x": 40,
+        "y": 6568,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/securityadvisories.test": {
+        "x": 40,
+        "y": 6664,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/shortlistfilter": {
+        "x": 40,
+        "y": 6760,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/shortlistfilter.test": {
+        "x": 40,
+        "y": 6856,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/tags": {
+        "x": 40,
+        "y": 6952,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/tags.test": {
+        "x": 40,
+        "y": 7048,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/theme": {
+        "x": 40,
+        "y": 7144,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/theme.test": {
+        "x": 40,
+        "y": 7240,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/triagerules": {
+        "x": 40,
+        "y": 7336,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/triagerules.test": {
+        "x": 40,
+        "y": 7432,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/webhooks": {
+        "x": 40,
+        "y": 7528,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      },
+      "screen:/utils/webhooks.test": {
+        "x": 40,
+        "y": 7624,
+        "w": 216,
+        "h": 64,
+        "column": 0
+      }
+    }
+  }
+}
