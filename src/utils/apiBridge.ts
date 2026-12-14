@@ -29,6 +29,9 @@ export function apiBaseUrl(): string {
       return raw.replace(/\/+$/, '');
     }
   }
+  if (typeof window !== 'undefined' && window.location?.origin?.startsWith('http')) {
+    return window.location.origin.replace(/\/+$/, '');
+  }
   return 'http://127.0.0.1:3000';
 }
 

@@ -272,6 +272,13 @@ export default function App() {
   const [themePreference, setThemePreference] = useState<ThemePreference>(
     () => loadStoredThemePreference()
   );
+  const [calmMode, setCalmMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('pycentric_calm_mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() => getSystemPrefersDark());
 
   const [repos, setRepos] = useState<Repository[]>(CURATED_REPOSITORIES);
@@ -332,6 +339,17 @@ export default function App() {
   useEffect(() => {
     applyThemeToDocument(effectiveTheme);
   }, [effectiveTheme]);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.dataset.calm = calmMode ? 'true' : 'false';
+    }
+    try {
+      localStorage.setItem('pycentric_calm_mode', String(calmMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [calmMode]);
 
   useEffect(() => {
     saveThemePreference(themePreference);
@@ -1123,6 +1141,18 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-testid="header-calm-toggle"
+                aria-pressed={calmMode}
+                onClick={() => setCalmMode((c) => !c)}
+                title="Toggle Calm Mode (reduced motion and softer contrast)"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium liquid-glass-btn rounded-lg shrink-0 ${
+                  calmMode ? 'text-emerald-600 dark:text-emerald-300 ring-1 ring-emerald-500/40' : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                <span>{calmMode ? 'Calm On' : 'Calm'}</span>
+              </button>
               <button
                 type="button"
                 data-testid="header-theme-toggle"

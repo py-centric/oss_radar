@@ -5,21 +5,30 @@ import type { ShortlistTableItem } from '../utils/shortlistFilter';
 import type { SbomDatasetSource, SbomFormat, SbomShortlistItem } from '../utils/sbom';
 
 /**
- * Lazily loads a heavy subview behind React.lazy/Suspense so its module
- * (and any charting, mapping, or PDF libraries it pulls in) is excluded
- * from the initial main bundle chunk.
+ * Lazily loads a heavy subview once at module scope, supporting both named
+ * and default component exports.
  */
-function loadView(importFn: () => Promise<unknown>, testId: string): ComponentType<any> {
-  const Raw = lazy(() =>
-    importFn().then((module) => ({
-      default: (module as { default: ComponentType<any> }).default,
-    }))
-  ) as unknown as ComponentType<any>;
-  return (props: any) => (
-    <Suspense fallback={<div data-testid={testId} role="status" />}>
-      <Raw {...props} />
-    </Suspense>
-  );
+function createLazyView<P extends object>(
+  importFn: () => Promise<Record<string, unknown>>,
+  exportName: string,
+  testId: string
+): ComponentType<P> {
+  const LazyComp = lazy(async () => {
+    const mod = await importFn();
+    const Comp = (mod[exportName] ?? mod.default) as ComponentType<P> | undefined;
+    if (!Comp) {
+      throw new Error(`Lazy view export "${exportName}" not found`);
+    }
+    return { default: Comp };
+  });
+
+  return function LazyViewWrapper(props: P) {
+    return (
+      <Suspense fallback={<div data-testid={testId} role="status" />}>
+        <LazyComp {...props} />
+      </Suspense>
+    );
+  };
 }
 
 export interface LazyAnalyticsViewProps {
@@ -29,22 +38,11 @@ export interface LazyAnalyticsViewProps {
   onBrowseRadar?: () => void;
 }
 
-export function LazyAnalyticsView({
-  allEvaluatedRepos,
-  shortlistEntries,
-  onInspectRepo,
-  onBrowseRadar,
-}: LazyAnalyticsViewProps) {
-  const Raw = loadView(() => import('./AnalyticsView'), 'lazy-analytics-view');
-  return (
-    <Raw
-      allEvaluatedRepos={allEvaluatedRepos}
-      shortlistEntries={shortlistEntries}
-      onInspectRepo={onInspectRepo}
-      onBrowseRadar={onBrowseRadar}
-    />
-  );
-}
+export const LazyAnalyticsView = createLazyView<LazyAnalyticsViewProps>(
+  () => import('./AnalyticsView'),
+  'AnalyticsView',
+  'lazy-analytics-view'
+);
 
 export interface LazyEcosystemMapViewProps {
   evaluatedRepos: EvaluatedRepository[];
@@ -53,22 +51,11 @@ export interface LazyEcosystemMapViewProps {
   onClearFocusedRepo: () => void;
 }
 
-export function LazyEcosystemMapView({
-  evaluatedRepos,
-  focusedRepo,
-  onInspectRepo,
-  onClearFocusedRepo,
-}: LazyEcosystemMapViewProps) {
-  const Raw = loadView(() => import('./EcosystemMapView'), 'lazy-ecosystem-map-view');
-  return (
-    <Raw
-      evaluatedRepos={evaluatedRepos}
-      focusedRepo={focusedRepo}
-      onInspectRepo={onInspectRepo}
-      onClearFocusedRepo={onClearFocusedRepo}
-    />
-  );
-}
+export const LazyEcosystemMapView = createLazyView<LazyEcosystemMapViewProps>(
+  () => import('./EcosystemMapView'),
+  'EcosystemMapView',
+  'lazy-ecosystem-map-view'
+);
 
 export interface LazyLicenseMatrixViewProps {
   allEvaluatedRepos: EvaluatedRepository[];
@@ -81,30 +68,11 @@ export interface LazyLicenseMatrixViewProps {
   onOpenEnterpriseCopyleftMatrix?: () => void;
 }
 
-export function LazyLicenseMatrixView({
-  allEvaluatedRepos,
-  shortlist,
-  policy,
-  onInspectRepo,
-  onToggleShortlist,
-  onOpenSbomModal,
-  onOpenPolicyEditor,
-  onOpenEnterpriseCopyleftMatrix,
-}: LazyLicenseMatrixViewProps) {
-  const Raw = loadView(() => import('./LicenseMatrixView'), 'lazy-license-matrix-view');
-  return (
-    <Raw
-      allEvaluatedRepos={allEvaluatedRepos}
-      shortlist={shortlist}
-      policy={policy}
-      onInspectRepo={onInspectRepo}
-      onToggleShortlist={onToggleShortlist}
-      onOpenSbomModal={onOpenSbomModal}
-      onOpenPolicyEditor={onOpenPolicyEditor}
-      onOpenEnterpriseCopyleftMatrix={onOpenEnterpriseCopyleftMatrix}
-    />
-  );
-}
+export const LazyLicenseMatrixView = createLazyView<LazyLicenseMatrixViewProps>(
+  () => import('./LicenseMatrixView'),
+  'LicenseMatrixView',
+  'lazy-license-matrix-view'
+);
 
 export interface LazyEnterpriseCopyleftMatrixViewProps {
   allEvaluatedRepos: EvaluatedRepository[];
@@ -117,30 +85,11 @@ export interface LazyEnterpriseCopyleftMatrixViewProps {
   onOpenGeneralLicenseMatrix: () => void;
 }
 
-export function LazyEnterpriseCopyleftMatrixView({
-  allEvaluatedRepos,
-  shortlist,
-  policy,
-  onInspectRepo,
-  onToggleShortlist,
-  onOpenSbomModal,
-  onOpenPolicyEditor,
-  onOpenGeneralLicenseMatrix,
-}: LazyEnterpriseCopyleftMatrixViewProps) {
-  const Raw = loadView(() => import('./EnterpriseCopyleftMatrixView'), 'lazy-enterprise-copyleft-matrix-view');
-  return (
-    <Raw
-      allEvaluatedRepos={allEvaluatedRepos}
-      shortlist={shortlist}
-      policy={policy}
-      onInspectRepo={onInspectRepo}
-      onToggleShortlist={onToggleShortlist}
-      onOpenSbomModal={onOpenSbomModal}
-      onOpenPolicyEditor={onOpenPolicyEditor}
-      onOpenGeneralLicenseMatrix={onOpenGeneralLicenseMatrix}
-    />
-  );
-}
+export const LazyEnterpriseCopyleftMatrixView = createLazyView<LazyEnterpriseCopyleftMatrixViewProps>(
+  () => import('./EnterpriseCopyleftMatrixView'),
+  'EnterpriseCopyleftMatrixView',
+  'lazy-enterprise-copyleft-matrix-view'
+);
 
 export interface LazySbomExportModalProps {
   isOpen: boolean;
@@ -153,30 +102,11 @@ export interface LazySbomExportModalProps {
   onClose: () => void;
 }
 
-export function LazySbomExportModal({
-  isOpen,
-  entries,
-  allEvaluatedRepos,
-  policy,
-  initialFormat,
-  initialDataset,
-  onInspectRepo,
-  onClose,
-}: LazySbomExportModalProps) {
-  const Raw = loadView(() => import('./SbomExportModal'), 'lazy-sbom-export-modal');
-  return (
-    <Raw
-      isOpen={isOpen}
-      entries={entries}
-      allEvaluatedRepos={allEvaluatedRepos}
-      policy={policy}
-      initialFormat={initialFormat}
-      initialDataset={initialDataset}
-      onInspectRepo={onInspectRepo}
-      onClose={onClose}
-    />
-  );
-}
+export const LazySbomExportModal = createLazyView<LazySbomExportModalProps>(
+  () => import('./SbomExportModal'),
+  'SbomExportModal',
+  'lazy-sbom-export-modal'
+);
 
 export interface LazyAuditPdfExportModalProps {
   isOpen: boolean;
@@ -187,23 +117,8 @@ export interface LazyAuditPdfExportModalProps {
   onClose: () => void;
 }
 
-export function LazyAuditPdfExportModal({
-  isOpen,
-  allEntries,
-  filteredEntries,
-  isFiltered,
-  policy,
-  onClose,
-}: LazyAuditPdfExportModalProps) {
-  const Raw = loadView(() => import('./AuditPdfExportModal'), 'lazy-audit-pdf-export-modal');
-  return (
-    <Raw
-      isOpen={isOpen}
-      allEntries={allEntries}
-      filteredEntries={filteredEntries}
-      isFiltered={isFiltered}
-      policy={policy}
-      onClose={onClose}
-    />
-  );
-}
+export const LazyAuditPdfExportModal = createLazyView<LazyAuditPdfExportModalProps>(
+  () => import('./AuditPdfExportModal'),
+  'AuditPdfExportModal',
+  'lazy-audit-pdf-export-modal'
+);

@@ -6,9 +6,11 @@ import { CURATED_REPOSITORIES, DEFAULT_ECOSYSTEM_POLICY } from '../data/reposito
 import { evaluateRepoCompatibility } from './ecosystem';
 import { getLicenseMetadata, normalizeSpdxId } from '../data/licenses';
 import { filterAndSortRepos } from './ecosystem';
+import type { RepoFilterState } from '../types/repo';
 
-const BASE_FILTERS = {
+const BASE_FILTERS: RepoFilterState = {
   search: '',
+  platform: 'all',
   language: 'all',
   framework: 'all',
   licenseSpdx: 'all',
