@@ -1132,8 +1132,8 @@ export default function App() {
 
         <div className="flex-1 flex flex-col min-w-0">
           {/* Sticky Top Bar Contract: Breadcrumb on left, compact actions on right */}
-          <header className="sticky top-0 z-30 h-16 liquid-glass-chrome border-b border-slate-200/70 dark:border-white/10 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-colors">
-            <div className="flex items-center gap-3 min-w-0">
+          <header className="sticky top-0 z-30 h-16 liquid-glass-chrome border-b border-slate-200/70 dark:border-white/10 px-2.5 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4 transition-colors min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -1155,14 +1155,14 @@ export default function App() {
               </nav>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               <button
                 type="button"
                 data-testid="header-calm-toggle"
                 aria-pressed={calmMode}
                 onClick={() => setCalmMode((c) => !c)}
                 title="Toggle Calm Mode (reduced motion and softer contrast)"
-                className={`inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-medium liquid-glass-btn rounded-lg shrink-0 ${
+                className={`inline-flex items-center gap-1 px-2 py-1.5 sm:px-2.5 sm:py-2 text-xs font-medium liquid-glass-btn rounded-lg shrink-0 ${
                   calmMode ? 'text-emerald-600 dark:text-emerald-300 ring-1 ring-emerald-500/40' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -1195,11 +1195,11 @@ export default function App() {
                 type="button"
                 onClick={() => setIsGitHubConfigOpen(true)}
                 aria-label="Open GitHub CLI and token settings"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 liquid-glass-btn rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 liquid-glass-btn rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <SlidersHorizontal className="w-4 h-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                 <span className="hidden md:inline">GitHub Config</span>
-                <span className="px-1.5 py-0.5 font-mono text-[11px] bg-slate-200/70 text-slate-700 dark:bg-white/10 dark:text-slate-200 rounded">
+                <span className="hidden sm:inline px-1.5 py-0.5 font-mono text-[11px] bg-slate-200/70 text-slate-700 dark:bg-white/10 dark:text-slate-200 rounded">
                   {githubConfig.cliTool}
                 </span>
                 {(Boolean(sessionGitHubToken) || serverGitHubTokenConfigured) && (
@@ -1212,7 +1212,8 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setGitModalState({ isOpen: true, repo: null, mode: 'search' })}
-                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 liquid-glass-btn rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                aria-label="Search and Clone repositories"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3.5 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 liquid-glass-btn rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" aria-hidden="true" />
                 <span className="hidden sm:inline">Search &amp; Clone</span>
@@ -1221,13 +1222,14 @@ export default function App() {
                 type="button"
                 onClick={() => void handleSyncGitHub()}
                 disabled={isSyncing}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-white liquid-glass-primary disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-white liquid-glass-primary disabled:opacity-60 rounded-lg whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${isSyncing ? 'animate-spin' : ''}`}
                   aria-hidden="true"
                 />
-                {isSyncing ? 'Syncing GitHub...' : 'Sync GitHub'}
+                <span className="hidden sm:inline">{isSyncing ? 'Syncing GitHub...' : 'Sync GitHub'}</span>
+                <span className="sm:hidden">{isSyncing ? 'Syncing' : 'Sync'}</span>
               </button>
             </div>
           </header>

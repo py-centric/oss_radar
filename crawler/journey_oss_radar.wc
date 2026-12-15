@@ -1,0 +1,9 @@
+# OSS Radar Customer Journey Regression Script
+# Validate: webcrawler run crawler/journey_oss_radar.wc --dry-run
+
+goto "http://127.0.0.1:8105/"
+wait for_selector "table, main", 10000
+verify "[data-testid='header-calm-toggle']" exists
+verify "[data-testid='header-theme-toggle']" exists
+extract "h1" as radar_heading
+print "OSS Radar journey check completed"

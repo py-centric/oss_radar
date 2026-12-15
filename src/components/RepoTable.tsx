@@ -1009,15 +1009,15 @@ export function RepoTable({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-white/10 bg-slate-100/60 dark:bg-white/[0.03] text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                  <th scope="col" className="py-3 pl-5 pr-3">Repository</th>
-                  <th scope="col" className="py-3 px-3 hidden md:table-cell">Language &amp; Stack</th>
-                  <th scope="col" className="py-3 px-3">License</th>
-                  <th scope="col" className="py-3 px-3 text-right">Stars</th>
-                  <th scope="col" className="py-3 px-3 text-right hidden sm:table-cell">
+                  <th scope="col" className="py-3 pl-4 pr-2">Repository</th>
+                  <th scope="col" className="py-3 px-2 hidden xl:table-cell">Language &amp; Stack</th>
+                  <th scope="col" className="py-3 px-2">License</th>
+                  <th scope="col" className="py-3 px-2 text-right">Stars</th>
+                  <th scope="col" className="py-3 px-2 text-right hidden sm:table-cell">
                     Growth ({filters.trendingWindow === 'daily' ? '24h' : filters.trendingWindow === 'weekly' ? '7d' : '30d'})
                   </th>
-                  <th scope="col" className="py-3 px-3">Ecosystem Verdict</th>
-                  <th scope="col" className="py-3 pl-2 pr-5 text-right">Actions</th>
+                  <th scope="col" className="py-3 px-2">Ecosystem Verdict</th>
+                  <th scope="col" className="py-3 pl-2 pr-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.08] text-sm">
@@ -1040,7 +1040,7 @@ export function RepoTable({
                       key={repo.id}
                       className={`hover:bg-white/65 dark:hover:bg-white/[0.045] transition-colors duration-150 group row-stagger-enter ${staggerClass}`}
                     >
-                      <td className="py-3.5 pl-5 pr-3 align-top max-w-md xl:max-w-xl">
+                      <td className="py-3.5 pl-4 pr-2 align-top max-w-xs lg:max-w-sm xl:max-w-md">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                           <button
                             type="button"
@@ -1248,7 +1248,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-3 align-top hidden md:table-cell whitespace-nowrap">
+                      <td className="py-3.5 px-2 align-top hidden xl:table-cell whitespace-nowrap">
                         <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
                           {repo.language}
                         </div>
@@ -1260,7 +1260,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-3 align-top whitespace-nowrap">
+                      <td className="py-3.5 px-2 align-top whitespace-nowrap">
                         <div className="font-mono text-xs font-medium text-slate-900 dark:text-slate-100">
                           {repo.licenseSpdx}
                         </div>
@@ -1289,7 +1289,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-3 align-top text-right whitespace-nowrap hidden sm:table-cell">
+                      <td className="py-3.5 px-2 align-top text-right whitespace-nowrap hidden sm:table-cell">
                         <div className="inline-flex items-center justify-end gap-1 font-mono text-sm font-medium tabular-nums text-emerald-700 dark:text-emerald-400">
                           <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
                           +{formatCompactNumber(velocity)}
@@ -1322,7 +1322,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-3 align-top whitespace-nowrap">
+                      <td className="py-3.5 px-2 align-top whitespace-nowrap">
                         <div className={`inline-flex items-center gap-1.5 text-xs font-semibold ${verdict.textClass}`}>
                           <VerdictIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{verdict.label}</span>
@@ -1335,7 +1335,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 pl-2 pr-4 align-top text-right whitespace-nowrap">
+                      <td className="py-3.5 pl-1.5 pr-3 align-top text-right whitespace-nowrap">
                         <div className="inline-flex items-center justify-end gap-0.5">
                           <button
                             type="button"
