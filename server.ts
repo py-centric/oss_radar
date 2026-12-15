@@ -4,7 +4,6 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { GoogleGenAI, Type } from '@google/genai';
 import type { EcosystemPolicy, RiskToleranceLevel } from './src/types/repo.ts';
 import { parseAndValidatePolicyJson } from './src/utils/policyJson.ts';
 import {
@@ -43,7 +42,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const AUDIT_MODEL = 'gemini-4-hydrogen';
+
+// Sovereign AI Gateway: self-hosted, OpenAI-compatible inference endpoint used
+// for compliance audits. No third-party AI SaaS or API keys are required.
+export const SOVEREIGN_AI_GATEWAY_DEFAULT_URL = 'http://127.0.0.1:8173';
+export const SOVEREIGN_AUDIT_DEFAULT_MODEL = 'qwen3-4b-instruct';
 
 // ---------------------------------------------------------------------------
 // Admin / BFF access guard (optional, env-driven).
@@ -381,23 +384,30 @@ function statusClass(status: number): string {
   return String(status);
 }
 
-function createGeminiClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
-    return null;
-  }
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      },
-    },
-  });
+export interface AuditClient {
+  baseUrl: string;
+  model: string;
 }
 
-async function generateAuditWithRetry(
-  ai: GoogleGenAI,
+export function createAuditClient(): AuditClient | null {
+  const rawUrl = process.env.SOVEREIGN_AI_GATEWAY_URL?.trim() || SOVEREIGN_AI_GATEWAY_DEFAULT_URL;
+  let baseUrl: string;
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+      return null;
+    }
+    // Strip trailing slashes so `${baseUrl}/v1/chat/completions` is well-formed.
+    baseUrl = `${parsed.origin}${parsed.pathname.replace(/\/+$/, '')}`;
+  } catch {
+    return null;
+  }
+  const model = process.env.SOVEREIGN_AUDIT_MODEL?.trim() || SOVEREIGN_AUDIT_DEFAULT_MODEL;
+  return { baseUrl, model };
+}
+
+export async function generateAuditWithRetry(
+  ai: AuditClient,
   policy: EcosystemPolicy,
   riskTolerance: RiskToleranceLevel,
   industryContext: string,
@@ -431,37 +441,41 @@ async function generateAuditWithRetry(
     '4. Keep executiveSummary to 2-3 concise sentences and each assessment/rationale to 1-2 crisp sentences.',
   ].join('\n');
 
+  // Standard JSON Schema describing the compliance audit report. It is sent to
+  // the Sovereign AI Gateway through the OpenAI-compatible response_format
+  // field so the model returns exactly the structure that
+  // normalizeAuditReportPayload expects.
   const responseSchema = {
-    type: Type.OBJECT,
+    type: 'object',
     properties: {
       overallRiskLevel: {
-        type: Type.STRING,
+        type: 'string',
         description: 'Overall compliance risk posture: low, moderate, elevated, or high.',
       },
       hardeningScore: {
-        type: Type.INTEGER,
+        type: 'integer',
         description: 'Compliance hardening score from 0 to 100.',
       },
       executiveSummary: {
-        type: Type.STRING,
+        type: 'string',
         description: '2-3 sentence executive summary of policy alignment against risk tolerance.',
       },
       licenseFindings: {
-        type: Type.ARRAY,
+        type: 'array',
         items: {
-          type: Type.OBJECT,
+          type: 'object',
           properties: {
             category: {
-              type: Type.STRING,
+              type: 'string',
               description:
                 'One of: permissive, weak-copyleft, strong-copyleft, source-available, unknown.',
             },
             status: {
-              type: Type.STRING,
+              type: 'string',
               description: 'One of: aligned, caution, exposure.',
             },
             assessment: {
-              type: Type.STRING,
+              type: 'string',
               description: 'Concise compliance review for this SPDX license class.',
             },
           },
@@ -469,34 +483,34 @@ async function generateAuditWithRetry(
         },
       },
       recommendations: {
-        type: Type.ARRAY,
+        type: 'array',
         items: {
-          type: Type.OBJECT,
+          type: 'object',
           properties: {
-            id: { type: Type.STRING },
-            title: { type: Type.STRING },
+            id: { type: 'string' },
+            title: { type: 'string' },
             priority: {
-              type: Type.STRING,
+              type: 'string',
               description: 'One of: high, medium, low.',
             },
-            rationale: { type: Type.STRING },
-            impactSummary: { type: Type.STRING },
+            rationale: { type: 'string' },
+            impactSummary: { type: 'string' },
             patch: {
-              type: Type.OBJECT,
+              type: 'object',
               properties: {
                 licenseRules: {
-                  type: Type.OBJECT,
+                  type: 'object',
                   properties: {
-                    permissive: { type: Type.STRING },
-                    'weak-copyleft': { type: Type.STRING },
-                    'strong-copyleft': { type: Type.STRING },
-                    'source-available': { type: Type.STRING },
-                    unknown: { type: Type.STRING },
+                    permissive: { type: 'string' },
+                    'weak-copyleft': { type: 'string' },
+                    'strong-copyleft': { type: 'string' },
+                    'source-available': { type: 'string' },
+                    unknown: { type: 'string' },
                   },
                 },
-                minStars: { type: Type.INTEGER },
-                maxDaysSinceCommit: { type: Type.INTEGER },
-                requireSecurityPolicy: { type: Type.BOOLEAN },
+                minStars: { type: 'integer' },
+                maxDaysSinceCommit: { type: 'integer' },
+                requireSecurityPolicy: { type: 'boolean' },
               },
             },
           },
@@ -516,20 +530,52 @@ async function generateAuditWithRetry(
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await ai.models.generateContent({
-        model: AUDIT_MODEL,
-        contents: prompt,
-        config: {
-          systemInstruction:
-            'You are a precise enterprise Open Source Program Office (OSPO) compliance auditor. Return strictly valid JSON matching the requested schema.',
-          responseMimeType: 'application/json',
-          responseSchema,
-        },
-      });
+      let response: Response;
+      try {
+        response = await fetch(`${ai.baseUrl}/v1/chat/completions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: ai.model,
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'You are a precise enterprise Open Source Program Office (OSPO) compliance auditor. Return strictly valid JSON matching the requested schema.',
+              },
+              { role: 'user', content: prompt },
+            ],
+            response_format: {
+              type: 'json_schema',
+              json_schema: {
+                name: 'policy_audit_report',
+                strict: true,
+                schema: responseSchema,
+              },
+            },
+          }),
+        });
+      } catch (err) {
+        const cause = err instanceof Error ? err.message : String(err);
+        throw new Error(
+          `Unable to reach the Sovereign AI Gateway at ${ai.baseUrl} (${cause}). Verify SOVEREIGN_AI_GATEWAY_URL.`
+        );
+      }
 
-      const rawText = (response.text ?? '').trim();
+      if (!response.ok) {
+        const err = new Error(
+          `Sovereign AI Gateway request failed with HTTP ${response.status}.`
+        ) as Error & { status?: number };
+        err.status = response.status;
+        throw err;
+      }
+
+      const payload = (await response.json()) as {
+        choices?: Array<{ message?: { content?: string | null } }>;
+      };
+      const rawText = (payload.choices?.[0]?.message?.content ?? '').trim();
       if (!rawText) {
-        throw new Error('Empty response received from Gemini compliance auditor.');
+        throw new Error('Empty response received from the Sovereign AI Gateway compliance auditor.');
       }
       return JSON.parse(rawText);
     } catch (err) {
@@ -621,11 +667,11 @@ export async function createApp(): Promise<express.Application> {
       restricted: clampCount(rawStats.restricted),
     };
 
-    const ai = createGeminiClient();
+    const ai = createAuditClient();
     if (!ai) {
       res.status(503).json({
         error:
-          'Gemini API key is not configured on the server. Configure GEMINI_API_KEY in Settings > Secrets to run AI compliance audits.',
+          'Sovereign AI Gateway is not configured on the server. Configure SOVEREIGN_AI_GATEWAY_URL (defaults to http://127.0.0.1:8173) in Settings > Secrets to run AI compliance audits.',
       });
       return;
     }
@@ -638,7 +684,7 @@ export async function createApp(): Promise<express.Application> {
         industryContext,
         ecosystemSummary
       );
-      const report = normalizeAuditReportPayload(parsedJson, policyCheck.policy, AUDIT_MODEL);
+      const report = normalizeAuditReportPayload(parsedJson, policyCheck.policy, ai.model);
       if (!report) {
         metrics.policyAudits.inc({ status: 'error' });
         res.status(502).json({
@@ -651,19 +697,19 @@ export async function createApp(): Promise<express.Application> {
     } catch (err) {
       metrics.policyAudits.inc({ status: 'error' });
       const status = (err as { status?: number })?.status;
-      const message = err instanceof Error ? err.message : 'Unexpected Gemini API error.';
+      const message = err instanceof Error ? err.message : 'Unexpected Sovereign AI Gateway error.';
 
-      if (status === 400 || status === 403 || message.includes('API_KEY_INVALID') || message.includes('PERMISSION_DENIED')) {
+      if (status === 401 || status === 403) {
         res.status(403).json({
           error:
-            'Gemini API authentication failed. Please check your GEMINI_API_KEY in the Settings > Secrets panel.',
+            'Sovereign AI Gateway authentication failed. Please verify the gateway access credentials and SOVEREIGN_AI_GATEWAY_URL in the Settings > Secrets panel.',
         });
         return;
       }
-      if (status === 429 || message.includes('RESOURCE_EXHAUSTED')) {
+      if (status === 429) {
         res.status(429).json({
           error:
-            'Gemini API quota limit reached. Please retry shortly or verify your billing-enabled API key in Settings > Secrets.',
+            'Sovereign AI Gateway rate limit reached. Please retry shortly or scale the gateway configured via SOVEREIGN_AI_GATEWAY_URL.',
         });
         return;
       }

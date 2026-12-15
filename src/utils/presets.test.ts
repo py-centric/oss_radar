@@ -148,7 +148,7 @@ test('normalizeAuditReportPayload sanitizes AI audit JSON into strict typed repo
       ],
     },
     DEFAULT_ECOSYSTEM_POLICY,
-    'gemini-4-hydrogen'
+    'qwen3-4b-instruct'
   );
 
   assert.ok(report);
