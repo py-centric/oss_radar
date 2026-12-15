@@ -1,0 +1,319 @@
+{
+  "syncedAt": "2026-12-15T08:06:50.225Z",
+  "totalCatalog": 33,
+  "reposUpdated": 29,
+  "repos": {
+    "vitejs/vite": {
+      "stars": 84493,
+      "forks": 9362,
+      "openIssues": 866,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:05:53.189Z"
+    },
+    "facebook/react": {
+      "stars": 251388,
+      "forks": 51917,
+      "openIssues": 1746,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:05:55.135Z"
+    },
+    "tailwindlabs/tailwindcss": {
+      "stars": 99160,
+      "forks": 6165,
+      "openIssues": 151,
+      "daysSinceLastCommit": 5,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:05:56.773Z"
+    },
+    "astral-sh/ruff": {
+      "stars": 51910,
+      "forks": 2855,
+      "openIssues": 2367,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/astral-sh/ruff/blob/main/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:05:58.107Z"
+    },
+    "fastapi/fastapi": {
+      "stars": 105402,
+      "forks": 10391,
+      "openIssues": 80,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:05:59.639Z"
+    },
+    "vercel/next.js": {
+      "stars": 144018,
+      "forks": 32537,
+      "openIssues": 4227,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:01.381Z"
+    },
+    "oven-sh/bun": {
+      "stars": 97303,
+      "forks": 5228,
+      "openIssues": 4212,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:03.122Z"
+    },
+    "tokio-rs/tokio": {
+      "stars": 33986,
+      "forks": 3712,
+      "openIssues": 479,
+      "daysSinceLastCommit": 1,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:04.721Z"
+    },
+    "kubernetes/kubernetes": {
+      "stars": 127689,
+      "forks": 44948,
+      "openIssues": 3518,
+      "daysSinceLastCommit": 5,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:06.297Z"
+    },
+    "duckdb/duckdb": {
+      "stars": 43960,
+      "forks": 4321,
+      "openIssues": 1136,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/duckdb/duckdb/blob/main/AI_POLICY.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:07.116Z"
+    },
+    "supabase/supabase": {
+      "stars": 115984,
+      "forks": 15072,
+      "openIssues": 1483,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:08.753Z"
+    },
+    "ollama/ollama": {
+      "stars": 190198,
+      "forks": 19620,
+      "openIssues": 5176,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/ollama/ollama/blob/main/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:09.821Z"
+    },
+    "hashicorp/terraform": {
+      "stars": 50484,
+      "forks": 10578,
+      "openIssues": 1946,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/hashicorp/terraform/blob/main/.github/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:11.443Z"
+    },
+    "opentofu/opentofu": {
+      "stars": 31223,
+      "forks": 1471,
+      "openIssues": 399,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:13.715Z"
+    },
+    "grafana/grafana": {
+      "stars": 78550,
+      "forks": 15088,
+      "openIssues": 3094,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/grafana/grafana/blob/main/AI_POLICY.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:18.738Z"
+    },
+    "sveltejs/svelte": {
+      "stars": 90162,
+      "forks": 5833,
+      "openIssues": 979,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:20.324Z"
+    },
+    "redis/redis": {
+      "stars": 77969,
+      "forks": 24998,
+      "openIssues": 3196,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:21.860Z"
+    },
+    "valkey-io/valkey": {
+      "stars": 28065,
+      "forks": 1561,
+      "openIssues": 1196,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:23.727Z"
+    },
+    "shadcn-ui/ui": {
+      "stars": 130629,
+      "forks": 11426,
+      "openIssues": 1818,
+      "daysSinceLastCommit": 4,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:25.342Z"
+    },
+    "elastic/elasticsearch": {
+      "stars": 79511,
+      "forks": 26141,
+      "openIssues": 6919,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/elastic/elasticsearch/blob/main/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:26.676Z"
+    },
+    "django/django": {
+      "stars": 90121,
+      "forks": 34878,
+      "openIssues": 549,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:28.413Z"
+    },
+    "apache/arrow": {
+      "stars": 17447,
+      "forks": 4554,
+      "openIssues": 2185,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/apache/arrow/blob/main/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:29.745Z"
+    },
+    "zed-industries/zed": {
+      "stars": 96911,
+      "forks": 12139,
+      "openIssues": 2777,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/zed-industries/zed/blob/main/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:30.974Z"
+    },
+    "denoland/deno": {
+      "stars": 109127,
+      "forks": 6639,
+      "openIssues": 1856,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "aiPolicy": {
+        "status": "disclosure-required",
+        "summary": "Repository guidelines reference AI contribution handling.",
+        "allowsAiPrs": true,
+        "allowsModelTraining": null,
+        "policyUrl": "https://github.com/denoland/deno/blob/main/.github/CONTRIBUTING.md",
+        "verifiedAt": "2026-12-15"
+      },
+      "syncedAt": "2026-12-15T08:06:32.550Z"
+    },
+    "postgres/postgres": {
+      "stars": 23196,
+      "forks": 6108,
+      "openIssues": 0,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:34.459Z"
+    },
+    "sqlite/sqlite": {
+      "stars": 11344,
+      "forks": 1757,
+      "openIssues": 26,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:36.197Z"
+    },
+    "torvalds/linux": {
+      "stars": 256778,
+      "forks": 66928,
+      "openIssues": 3,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:37.834Z"
+    },
+    "gitlab:inkscape/inkscape": {
+      "stars": 4035,
+      "forks": 2088,
+      "openIssues": 880,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:49.406Z"
+    },
+    "codeberg:forgejo/forgejo": {
+      "stars": 5940,
+      "forks": 1067,
+      "openIssues": 1715,
+      "daysSinceLastCommit": 0,
+      "isArchived": false,
+      "syncedAt": "2026-12-15T08:06:50.225Z"
+    }
+  }
+}

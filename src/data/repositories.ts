@@ -1,6 +1,7 @@
-import type { EcosystemPolicy, Repository } from '../types/repo';
+import type { EcosystemPolicy, RepoAiPolicy, Repository } from '../types/repo';
 import { DEFAULT_AUTO_TRIAGE_RULES } from '../utils/triageRules';
 import { DEFAULT_AI_POLICY_RULES, DEFAULT_AI_POLICY_STATEMENT } from './aiPolicies';
+import syncedCatalogSnapshot from './syncedCatalogSnapshot.json';
 
 export const DEFAULT_ECOSYSTEM_POLICY: EcosystemPolicy = {
   organizationName: 'Core Platform Engineering',
@@ -1279,6 +1280,36 @@ export const CURATED_REPOSITORIES: Repository[] = [
     },
   },
 ];
+
+const SYNCED_REPO_PATCHES = (syncedCatalogSnapshot.repos ?? {}) as Record<
+  string,
+  {
+    stars?: number;
+    forks?: number;
+    openIssues?: number;
+    daysSinceLastCommit?: number;
+    isArchived?: boolean;
+    aiPolicy?: RepoAiPolicy;
+  }
+>;
+
+export const SYNCED_CURATED_REPOSITORIES: Repository[] = CURATED_REPOSITORIES.map((repo) => {
+  const patch = SYNCED_REPO_PATCHES[repo.id];
+  if (!patch) return repo;
+  return {
+    ...repo,
+    ...(typeof patch.stars === 'number' ? { stars: patch.stars } : {}),
+    ...(typeof patch.forks === 'number' ? { forks: patch.forks } : {}),
+    ...(typeof patch.openIssues === 'number' ? { openIssues: patch.openIssues } : {}),
+    ...(typeof patch.daysSinceLastCommit === 'number'
+      ? { daysSinceLastCommit: patch.daysSinceLastCommit }
+      : {}),
+    ...(typeof patch.isArchived === 'boolean' ? { isArchived: patch.isArchived } : {}),
+    ...(patch.aiPolicy ? { aiPolicy: patch.aiPolicy } : {}),
+  };
+});
+
+export const BASE_CURATED_REPOSITORIES = CURATED_REPOSITORIES;
 
 export const ALL_LANGUAGES = [
   'TypeScript',

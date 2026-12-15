@@ -12,8 +12,8 @@ import {
 import {
   ALL_FRAMEWORKS,
   ALL_LANGUAGES,
-  CURATED_REPOSITORIES,
   DEFAULT_ECOSYSTEM_POLICY,
+  SYNCED_CURATED_REPOSITORIES,
 } from './data/repositories';
 import {
   LazyAnalyticsView,
@@ -296,7 +296,7 @@ export default function App() {
   });
   const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(() => getSystemPrefersDark());
 
-  const [repos, setRepos] = useState<Repository[]>(CURATED_REPOSITORIES);
+  const [repos, setRepos] = useState<Repository[]>(SYNCED_CURATED_REPOSITORIES);
   const [policy, setPolicy] = useState<EcosystemPolicy>(loadStoredPolicy);
   const [filters, setFilters] = useState<RepoFilterState>(DEFAULT_FILTERS);
   const [shortlist, setShortlist] = useState<Record<string, ShortlistEntry>>(loadStoredShortlist);

@@ -6,6 +6,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GoogleGenAI, Type } from "@google/genai";
 
+// src/data/aiPolicies.ts
+var AI_POLICY_STATUSES = [
+  "ai-friendly",
+  "disclosure-required",
+  "human-only",
+  "no-training",
+  "unspecified"
+];
+
 // src/data/licenses.ts
 function normalizeSpdxId(raw) {
   if (!raw) return "NOASSERTION";
@@ -450,6 +459,41 @@ function parseAndValidatePolicyJson(rawText) {
     };
   }
   const autoTriageRules = Array.isArray(candidate.autoTriageRules) ? sanitizeAutoTriageRules(candidate.autoTriageRules) : void 0;
+  let aiPolicyRules;
+  if (candidate.aiPolicyRules !== void 0) {
+    if (!candidate.aiPolicyRules || typeof candidate.aiPolicyRules !== "object" || Array.isArray(candidate.aiPolicyRules)) {
+      return {
+        ok: false,
+        error: '"aiPolicyRules" must be an object mapping AI policy statuses to allow, review, or block.'
+      };
+    }
+    const rawAiRules = candidate.aiPolicyRules;
+    const parsedAiRules = {};
+    for (const status of AI_POLICY_STATUSES) {
+      const val = rawAiRules[status];
+      if (typeof val !== "string" || !VALID_ACTIONS.has(val)) {
+        return {
+          ok: false,
+          error: `Invalid or missing rule for AI policy status "${status}". Expected "allow", "review", or "block".`
+        };
+      }
+      parsedAiRules[status] = val;
+    }
+    aiPolicyRules = parsedAiRules;
+  }
+  let aiPolicyStatement;
+  if (candidate.aiPolicyStatement !== void 0) {
+    if (typeof candidate.aiPolicyStatement !== "string") {
+      return {
+        ok: false,
+        error: '"aiPolicyStatement" must be a string when provided.'
+      };
+    }
+    const trimmedStatement = candidate.aiPolicyStatement.trim();
+    if (trimmedStatement.length > 0) {
+      aiPolicyStatement = trimmedStatement;
+    }
+  }
   return {
     ok: true,
     policy: {
@@ -464,6 +508,8 @@ function parseAndValidatePolicyJson(rawText) {
       minStars: Math.round(candidate.minStars),
       maxDaysSinceCommit: Math.round(candidate.maxDaysSinceCommit),
       requireSecurityPolicy: candidate.requireSecurityPolicy,
+      ...aiPolicyRules ? { aiPolicyRules } : {},
+      ...aiPolicyStatement ? { aiPolicyStatement } : {},
       ...autoTriageRules ? { autoTriageRules } : {}
     }
   };

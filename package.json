@@ -11,6 +11,7 @@
     "start:prod": "node server.js",
     "build": "vite build",
     "build:afrihost": "bun run build && bun run build:server",
+    "sync:data": "bun run scripts/sync-oss-catalog.ts",
     "build:server": "esbuild server.ts --bundle --platform=node --format=esm --outfile=server.js --packages=external",
     "build:desktop": "vite build --outDir dist-desktop --emptyOutDir",
     "preview": "vite preview",

@@ -1,0 +1,42 @@
+name: Sync OSS Radar Catalog & AI Policies
+
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile || bun install
+
+      - name: Run deterministic non-AI OSS catalog sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bun run sync:data
+
+      - name: Verify lint, tests, and bundle build
+        run: bun run lint && bun test && bun run build:afrihost
+
+      - name: Commit synced snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain src/data/syncedCatalogSnapshot.json)" ]; then
+            git config user.name "pycentric-bot"
+            git config user.email "bot@pycentric.co.za"
+            git add src/data/syncedCatalogSnapshot.json
+            git commit -m "chore(data): deterministic weekly OSS catalog and AI policy sync"
+            git push
+          fi

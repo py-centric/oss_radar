@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertTriangle,
   Bookmark,
@@ -77,6 +77,7 @@ export function RepoInspectorDrawer({
   onCompareRepo,
   onOpenGitActions,
 }: RepoInspectorDrawerProps) {
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [decision, setDecision] = useState<ShortlistDecision>('evaluating');
   const [notes, setNotes] = useState('');
   const [tagDraft, setTagDraft] = useState('');
@@ -92,13 +93,16 @@ export function RepoInspectorDrawer({
   }, [repo, shortlistEntry]);
 
   useEffect(() => {
-    if (!repo) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [repo, onClose]);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (repo && evaluation) {
+      if (!dialog.open && typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      }
+    } else if (dialog.open && typeof dialog.close === 'function') {
+      dialog.close();
+    }
+  }, [repo, evaluation]);
 
   if (!repo || !evaluation) return null;
 
@@ -140,36 +144,41 @@ export function RepoInspectorDrawer({
       : ShieldAlert;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
       aria-labelledby="inspector-repo-title"
+      data-testid="repo-inspector-modal"
+      {...({ closedby: 'any' } as Record<string, string>)}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) {
+          onClose();
+        }
+      }}
+      className="oss-inspector-modal fixed inset-0 m-auto w-[92vw] max-w-4xl max-h-[88dvh] p-0 bg-transparent border-0 rounded-2xl overflow-visible shadow-none"
     >
-      <div
-        className="fixed inset-0 bg-slate-950/35 dark:bg-black/65 backdrop-blur-xs"
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <div className="relative z-10 w-full max-w-xl liquid-glass-overlay border-y-0 border-r-0 h-full flex flex-col">
+      <div className="w-full max-h-[88dvh] liquid-glass-overlay rounded-2xl overflow-hidden flex flex-col">
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-200/70 dark:border-white/[0.08] flex items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="text-xs text-slate-500 dark:text-slate-400">
               {platformMeta.label} · {repo.maintainerOrg} · {repo.language} · {repo.frameworks.join(' / ')}
             </div>
-            <h2
+            <h1
               id="inspector-repo-title"
               className="mt-1 font-display text-xl font-bold text-slate-900 dark:text-slate-100 truncate"
             >
               {repo.fullName}
-            </h2>
+            </h1>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close repository audit drawer"
-            className="p-2 -mr-2 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            aria-label="Close repository audit modal"
+            className="p-2 -mr-2 text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -620,6 +629,6 @@ export function RepoInspectorDrawer({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
