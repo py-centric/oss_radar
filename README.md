@@ -117,5 +117,5 @@ The sovereign dashboard is `deploy/sovereign_infra/grafana/dashboards/PyCentric 
 ## Notes
 
 - The desktop build is offline-first. The curated catalog, policy editor, shortlist, SBOM exports, preferences, and native clone work without the Express server.
-- Web-only integrations such as live GitHub search, Gemini policy audit, Google Maps, and webhooks remain available in the Afrihost web deployment.
+- Web-only integrations such as live GitHub search, Sovereign AI Gateway policy audit, optional live Sovereign Maps enrichment, and webhooks remain available in the Afrihost web deployment. The Global Hub Map itself resolves fully offline from the sovereign gazetteer.
 - No telemetry is enabled by default.

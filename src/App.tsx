@@ -177,7 +177,7 @@ const VIEW_TITLES: Record<WorkspaceView, { crumb: string; heading: string; subti
     crumb: 'Global Hub Map',
     heading: 'Global Open-Source Maintainer Hubs',
     subtitle:
-      'Explore open-source foundations and maintainer hubs using Google Maps and Places.',
+      'Explore open-source foundations and maintainer hubs on the sovereign offline hub map, with optional live Sovereign Maps enrichment.',
   },
 };
 
@@ -338,13 +338,6 @@ export default function App() {
 
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
-  const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
-
-  useEffect(() => {
-    const onQuotaExceeded = () => setMapsQuotaExceeded(true);
-    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
-    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
-  }, []);
 
   const effectiveTheme = useMemo(
     () => resolveEffectiveTheme(themePreference, systemPrefersDark),
@@ -1098,23 +1091,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col carbon-canvas text-slate-900 dark:text-slate-100 transition-colors duration-150">
-      {mapsQuotaExceeded && (
-        <div className="bg-amber-50/90 dark:bg-amber-950/75 backdrop-blur-md border-b border-amber-200/80 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
-          <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 dark:text-amber-100 hover:text-amber-800 dark:hover:text-amber-200"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
-          </span>
-        </div>
-      )}
-
       <div className="flex flex-1 min-w-0">
         <Sidebar
           activeView={activeView}

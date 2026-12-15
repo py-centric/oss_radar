@@ -1,4 +1,4 @@
 /*
 Status: 200
-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://gitlab.com https://api.bitbucket.org https://codeberg.org https://api.osv.dev https://generativelanguage.googleapis.com https://maps.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://gitlab.com https://api.bitbucket.org https://codeberg.org https://api.osv.dev http://127.0.0.1:8182 http://localhost:8182; object-src 'none'; base-uri 'self'; form-action 'self'
 */

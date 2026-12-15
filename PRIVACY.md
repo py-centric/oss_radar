@@ -18,8 +18,8 @@ Depending on your actions, data may be sent to:
 
 - GitHub, GitLab, Bitbucket, Codeberg: repository search and advisory lookup.
 - OSV.dev: vulnerability lookup.
-- Google Gemini: policy audit prompts.
-- Google Maps: hub map rendering.
+- Sovereign AI Gateway (self-hosted): policy audit prompts. No third-party AI SaaS is contacted.
+- Sovereign Maps (optional, self-hosted): live hub search enrichment. The hub map also resolves fully offline without any network call.
 - Slack or Microsoft Teams: webhook delivery.
 
 Each provider has its own privacy terms. Do not send private repository names or confidential policy text to providers that your organization has not approved.

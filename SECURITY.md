@@ -35,8 +35,9 @@ Include the following in your report:
 - OSS Radar is licensed AGPL-3.0-only. Review the LICENSE file before
   redistributing or modifying the software.
 - The application calls third-party APIs (GitHub, GitLab, Bitbucket,
-  Codeberg, OSV.dev, Google Gemini, Google Maps). Handle API keys and
-  secrets as sensitive configuration; never commit them to version control.
+  Codeberg, OSV.dev) and self-hosted Sovereign AI Gateway / Sovereign Maps
+  endpoints. Handle API keys and secrets as sensitive configuration; never
+  commit them to version control.
 - Webhook destinations are validated to public HTTPS endpoints only
   (Slack hooks.slack.com/* and Microsoft Teams webhook.office.com/*
   family hosts). Local and private network addresses are blocked.

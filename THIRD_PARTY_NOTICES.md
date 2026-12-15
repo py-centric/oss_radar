@@ -18,11 +18,9 @@ licensed under the GNU AGPL-3.0-only (see LICENSE).
 | @tailwindcss/vite | MIT | https://tailwindcss.com/ |
 | tailwindcss | MIT | https://tailwindcss.com/ |
 | autoprefixer | MIT | https://autoprefixer.github.io/ |
-| @vis.gl/react-google-maps | MIT | https://visgl.github.io/react-google-maps/ |
 | jspdf | MIT | https://parall.ax/products/jspdf |
 | dotenv | BSD-2-Clause | https://github.com/motdotla/dotenv |
 | express | MIT | https://expressjs.com/ |
-| @google/genai | Apache-2.0 | https://github.com/googleapis/genai-typescript |
 
 ## Frontend type definitions (package.json devDependencies)
 
@@ -32,7 +30,13 @@ licensed under the GNU AGPL-3.0-only (see LICENSE).
 | @types/react-dom | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/express | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
 | @types/node | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @types/google.maps | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped |
+
+## Map data
+
+The Global Hub Map uses an offline sovereign gazetteer. Map data is attributed
+to OpenStreetMap contributors and licensed under the Open Database License
+(ODbL-1.0): https://www.openstreetmap.org/copyright. No third-party map SDK or
+tile service is bundled.
 
 ## Build and tooling
 

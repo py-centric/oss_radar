@@ -6,7 +6,7 @@
 // redirected to a remote deployment when needed. Zero-CDN: no external CDN
 // hosts are contacted; only the configured API base URL and the public data
 // APIs already listed in the Tauri CSP (GitHub, GitLab, Bitbucket, Codeberg,
-// OSV.dev, Gemini) are used.
+// OSV.dev) plus the self-hosted Sovereign AI Gateway are used.
 // ---------------------------------------------------------------------------
 
 export interface ApiFetchOptions extends RequestInit {

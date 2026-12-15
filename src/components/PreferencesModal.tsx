@@ -310,7 +310,7 @@ export function PreferencesModal({
                   Optional cloud enrichment
                 </span>
                 <span className="block text-[11px] text-slate-600 dark:text-slate-400">
-                  Allows GitHub sync, live platform search, Gemini policy audit, maps, and webhooks when configured. Zero telemetry.
+                  Allows GitHub sync, live platform search, Sovereign AI Gateway policy audit, live Sovereign Maps enrichment, and webhooks when configured. Zero telemetry.
                 </span>
               </span>
             </label>

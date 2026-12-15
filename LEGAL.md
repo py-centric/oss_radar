@@ -16,7 +16,11 @@ Repository metadata, license identifiers, advisory data, and trending signals co
 
 ## Third-party terms
 
-GitHub, GitLab, Bitbucket, Codeberg, OSV.dev, Google Gemini, Google Maps, Slack, and Microsoft Teams have their own terms of service. You are responsible for complying with them.
+GitHub, GitLab, Bitbucket, Codeberg, OSV.dev, Slack, and Microsoft Teams have their own terms of service. You are responsible for complying with them.
+
+## Map data attribution
+
+The Global Hub Map renders an offline sovereign gazetteer. Map data is attributed to OpenStreetMap contributors and is made available under the Open Database License (ODbL-1.0). See https://www.openstreetmap.org/copyright. Optional live enrichment uses a self-hosted Sovereign Maps endpoint that you operate.
 
 ## License
 

@@ -41,7 +41,6 @@ export default defineConfig(() => {
           manualChunks: (id: string) => {
             if (!id.includes('node_modules')) return undefined;
             if (/recharts/.test(id)) return 'chunk-charts';
-            if (/@vis\.gl\/react-google-maps/.test(id)) return 'chunk-maps';
             if (/jspdf/.test(id)) return 'chunk-pdf';
             if (/lucide-react/.test(id)) return 'chunk-icons';
             if (/(^|\/)react(\/|$)|react-dom/.test(id)) return 'chunk-react';
