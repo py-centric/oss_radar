@@ -1009,15 +1009,15 @@ export function RepoTable({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200/70 dark:border-white/10 bg-slate-100/60 dark:bg-white/[0.03] text-xs font-medium text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                  <th scope="col" className="py-3 pl-4 pr-2">Repository</th>
-                  <th scope="col" className="py-3 px-2 hidden xl:table-cell">Language &amp; Stack</th>
-                  <th scope="col" className="py-3 px-2">License</th>
-                  <th scope="col" className="py-3 px-2 text-right">Stars</th>
-                  <th scope="col" className="py-3 px-2 text-right hidden sm:table-cell">
+                  <th scope="col" className="py-3 pl-3 pr-1.5">Repository</th>
+                  <th scope="col" className="py-3 px-1.5 hidden xl:table-cell">Language &amp; Stack</th>
+                  <th scope="col" className="py-3 px-1.5">License</th>
+                  <th scope="col" className="py-3 px-1.5 text-right">Stars</th>
+                  <th scope="col" className="py-3 px-1.5 text-right hidden sm:table-cell">
                     Growth ({filters.trendingWindow === 'daily' ? '24h' : filters.trendingWindow === 'weekly' ? '7d' : '30d'})
                   </th>
-                  <th scope="col" className="py-3 px-2">Ecosystem Verdict</th>
-                  <th scope="col" className="py-3 pl-2 pr-4 text-right">Actions</th>
+                  <th scope="col" className="py-3 px-1.5">Verdict</th>
+                  <th scope="col" className="py-3 pl-1.5 pr-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200/70 dark:divide-white/[0.08] text-sm">
@@ -1040,7 +1040,7 @@ export function RepoTable({
                       key={repo.id}
                       className={`hover:bg-white/65 dark:hover:bg-white/[0.045] transition-colors duration-150 group row-stagger-enter ${staggerClass}`}
                     >
-                      <td className="py-3.5 pl-4 pr-2 align-top max-w-xs lg:max-w-sm xl:max-w-md">
+                      <td className="py-3 pl-3 pr-1.5 align-top max-w-[240px] lg:max-w-[270px] xl:max-w-[300px]">
                         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                           <button
                             type="button"
@@ -1248,19 +1248,19 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-2 align-top hidden xl:table-cell whitespace-nowrap">
+                      <td className="py-3 px-1.5 align-top hidden xl:table-cell whitespace-nowrap">
                         <div className="text-sm font-medium text-slate-800 dark:text-slate-200">
                           {repo.language}
                         </div>
                         <div
-                          className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-[145px] truncate"
+                          className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-[120px] truncate"
                           title={repo.frameworks.join(' · ')}
                         >
                           {repo.frameworks.join(' · ')}
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-2 align-top whitespace-nowrap">
+                      <td className="py-3 px-1.5 align-top whitespace-nowrap">
                         <div className="font-mono text-xs font-medium text-slate-900 dark:text-slate-100">
                           {repo.licenseSpdx}
                         </div>
@@ -1269,7 +1269,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-3 align-top text-right whitespace-nowrap">
+                      <td className="py-3 px-1.5 align-top text-right whitespace-nowrap">
                         <div className="font-mono text-sm font-medium tabular-nums text-slate-900 dark:text-slate-100">
                           {formatCompactNumber(repo.stars)}
                         </div>
@@ -1289,7 +1289,7 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-2 align-top text-right whitespace-nowrap hidden sm:table-cell">
+                      <td className="py-3 px-1.5 align-top text-right whitespace-nowrap hidden sm:table-cell">
                         <div className="inline-flex items-center justify-end gap-1 font-mono text-sm font-medium tabular-nums text-emerald-700 dark:text-emerald-400">
                           <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
                           +{formatCompactNumber(velocity)}
@@ -1322,21 +1322,21 @@ export function RepoTable({
                         </div>
                       </td>
 
-                      <td className="py-3.5 px-2 align-top whitespace-nowrap">
+                      <td className="py-3 px-1.5 align-top whitespace-nowrap">
                         <div className={`inline-flex items-center gap-1.5 text-xs font-semibold ${verdict.textClass}`}>
                           <VerdictIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{verdict.label}</span>
                         </div>
                         <div
-                          className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-[140px] truncate"
+                          className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 max-w-[115px] truncate"
                           title={evaluation.summary}
                         >
                           {evaluation.summary.replace(/^(Ready to adopt|Review|Restricted)\s*-\s*/i, '')}
                         </div>
                       </td>
 
-                      <td className="py-3.5 pl-1.5 pr-3 align-top text-right whitespace-nowrap">
-                        <div className="inline-flex items-center justify-end gap-0.5">
+                      <td className="py-3 pl-1 pr-3 align-top text-right whitespace-nowrap">
+                        <div className="inline-flex items-center justify-end gap-0">
                           <button
                             type="button"
                             onClick={() => onToggleCompareRepo(repo.id)}
@@ -1351,7 +1351,7 @@ export function RepoTable({
                                 ? 'Selected for comparison'
                                 : 'Compare side by side'
                             }
-                            className={`p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                            className={`p-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                               compareRepoIds.includes(repo.id)
                                 ? 'text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60'
                                 : 'text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50'
@@ -1368,7 +1368,7 @@ export function RepoTable({
                                 ? 'Clone or manage ecosystem fork'
                                 : 'Clone or fork repository'
                             }
-                            className={`p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                            className={`p-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                               forkedRepoIds.has(repo.id)
                                 ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
                                 : 'text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1381,7 +1381,7 @@ export function RepoTable({
                             onClick={() => onLocateHub(repo)}
                             aria-label={`Locate ${repo.fullName} maintainer hub on map`}
                             title="Locate maintainer hub on map"
-                            className="p-1.5 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                            className="p-1 text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                           >
                             <MapPin className="w-4 h-4" />
                           </button>
@@ -1395,7 +1395,7 @@ export function RepoTable({
                             }
                             aria-pressed={isShortlisted}
                             title={isShortlisted ? 'Remove from shortlist' : 'Add to shortlist'}
-                            className={`p-1.5 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                            className={`p-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
                               isShortlisted
                                 ? 'text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60'
                                 : 'text-slate-400 dark:text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1411,7 +1411,7 @@ export function RepoTable({
                             type="button"
                             onClick={() => onInspectRepo(repo)}
                             aria-label={`Inspect ${repo.fullName}`}
-                            className="px-2 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                            className="px-1.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
                           >
                             Audit
                           </button>
