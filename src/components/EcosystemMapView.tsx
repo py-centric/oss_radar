@@ -53,6 +53,10 @@ interface HubSuggestion {
   source: 'offline' | 'live';
 }
 
+const HAS_EXPLICIT_SOVEREIGN_MAPS = Boolean(
+  (import.meta.env.VITE_SOVEREIGN_MAPS_URL as string | undefined)?.trim()
+);
+
 const SOVEREIGN_MAPS_URL = sovereignMapsBaseUrl(
   import.meta.env.VITE_SOVEREIGN_MAPS_URL as string | undefined
 );
@@ -229,7 +233,7 @@ export function EcosystemMapView({
   // Failure is silent; the offline gazetteer remains authoritative.
   useEffect(() => {
     const trimmed = searchInput.trim();
-    if (trimmed.length < 2) {
+    if (!HAS_EXPLICIT_SOVEREIGN_MAPS || trimmed.length < 2) {
       setLiveSuggestions([]);
       setIsSearchingLive(false);
       return;
